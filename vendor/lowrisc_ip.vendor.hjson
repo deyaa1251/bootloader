@@ -21,7 +21,7 @@
         {from: "hw/ip/tlul",         to: "ip/tlul", patch_dir: "tlul"},
         {from: "hw/ip/uart",         to: "ip/uart", patch_dir: "uart"},
         {from: "hw/ip/prim",         to: "ip/prim", patch_dir: "prim"},
-        {from: "hw/ip/spi_host",     to: "ip/spi_host, patch_dir: "spi_host"}
+        {from: "hw/ip/spi_host",     to: "ip/spi_host", patch_dir: "spi_host"}
         {from: "hw/ip/prim_generic", to: "ip/prim_generic"}
 
         {from: "hw/top_earlgrey/top_pkg.core",   to: "ip/top_pkg/top_pkg.core"},
