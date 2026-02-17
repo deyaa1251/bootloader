@@ -21,7 +21,6 @@
         {from: "hw/ip/tlul",         to: "ip/tlul", patch_dir: "tlul"},
         {from: "hw/ip/uart",         to: "ip/uart", patch_dir: "uart"},
         {from: "hw/ip/prim",         to: "ip/prim", patch_dir: "prim"},
-        {from: "hw/ip/prim_alert",   to: "ip/prim_alert"}  // Add this line
         {from: "hw/ip/spi_host",     to: "ip/spi_host", patch_dir: "spi_host"}
         {from: "hw/ip/spi_device",   to: "ip/spi_device", patch_dir: "spi_device"}
         {from: "hw/ip/prim_generic", to: "ip/prim_generic"}
