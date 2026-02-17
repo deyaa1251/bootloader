@@ -9,6 +9,7 @@ filesets:
       - lowrisc:ip:spi_host
       - lowrisc:ip:xbar_main
       - lowrisc:ip:spi_device_pkg 
+      - lowrisc:prim:alert
       - lowrisc:prim:onehot
       - lowrisc:tlul:adapter_host
       - lowrisc:tlul:adapter_reg
