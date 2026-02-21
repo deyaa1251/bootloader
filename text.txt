@@ -1,0 +1,11 @@
+
+
+Ibex -> SPI
+     -> UART 
+     
+    Of chip 
+     -> Flash
+
+
+
+Bootloader 

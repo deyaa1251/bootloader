@@ -21,9 +21,11 @@
         {from: "hw/ip/tlul",         to: "ip/tlul", patch_dir: "tlul"},
         {from: "hw/ip/uart",         to: "ip/uart", patch_dir: "uart"},
         {from: "hw/ip/prim",         to: "ip/prim", patch_dir: "prim"},
+        //Added by Deyaa Al-Khati, 17th of feb 2026
         {from: "hw/ip/lc_ctrl",      to: "ip/lc_ctrl"}
         {from: "hw/ip/spi_host",     to: "ip/spi_host", patch_dir: "spi_host"}
         {from: "hw/ip/spi_device",   to: "ip/spi_device", patch_dir: "spi_device"}
+        //end
         {from: "hw/ip/prim_generic", to: "ip/prim_generic"}
 
         {from: "hw/top_earlgrey/top_pkg.core",   to: "ip/top_pkg/top_pkg.core"},

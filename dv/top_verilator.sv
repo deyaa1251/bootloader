@@ -5,9 +5,11 @@ module top_verilator (input logic clk_i, rst_ni);
   logic spi_sck_en_o;
   logic spi_csb_o;
   logic spi_csb_en_o;
-  logic spi_sd_o;
-  logic spi_sd_en_o;
-  logic spi_sd_i;
+  // Added by Deyaa Al-khatib 17th of Feb 11PM
+  logic [3:0] spi_sd_o;
+  logic [3:0] spi_sd_en_o;
+  logic [3:0] spi_sd_i;
+  // End of the addition
 
   // Our SoC
   soc_mod #(
@@ -22,9 +24,11 @@ module top_verilator (input logic clk_i, rst_ni);
     .spi_sck_en_o(spi_sck_en_o),
     .spi_csb_o(spi_csb_o),
     .spi_csb_en_o(spi_csb_en_o),
-    .spi_sd_o(spi_sd_o),
-    .spi_sd_en_o(spi_sd_en_o),
-    .spi_sd_i(spi_sd_i)
+    // Added by Deyaa Al-khatib 17th of Feb 11PM
+    .spi_sd_o    (spi_sd_o),
+    .spi_sd_en_o (spi_sd_en_o),
+    .spi_sd_i    (spi_sd_i)
+    // End of the addition
 
   );
 
@@ -39,6 +43,33 @@ module top_verilator (input logic clk_i, rst_ni);
     .tx_o  (uart_rx),
     .rx_i  (uart_tx)
   );
+
+  // Added by Deyaa Al-khatib 17th of Feb 11PM
+
+  // SPI IO lines — same tristate wiring pattern used in spid_passthrough_tb.sv
+  // io0 (MOSI): spi_host drives when sd_en_o[0]=1, otherwise Z
+  // io1 (MISO): spiflash drives, spi_host reads back
+  // io2/io3:    quad lines, spi_host drives when sd_en_o[2/3]=1
+  wire spi_io0 = spi_sd_en_o[0] ? spi_sd_o[0] : 1'bz;
+  wire spi_io1;
+  wire spi_io2 = spi_sd_en_o[2] ? spi_sd_o[2] : 1'bz;
+  wire spi_io3 = spi_sd_en_o[3] ? spi_sd_o[3] : 1'bz;
+
+  // Feed all IO lines back to spi_host input
+  assign spi_sd_i = {spi_io3, spi_io2, spi_io1, spi_io0};
+
+  // PicoRV32 SPI flash behavioral model — plain Verilog, Verilator compatible.
+  // Flash contents loaded from firmware.hex via $readmemh (or +firmware=<path> plusarg).
+  spiflash u_spiflash (
+    .csb (spi_csb_o),
+    .clk (spi_sck_o),
+    .io0 (spi_io0),
+    .io1 (spi_io1),
+    .io2 (spi_io2),
+    .io3 (spi_io3)
+  );
+
+  // End of the addition
 
   export "DPI-C" function mhpmcounter_num;
 

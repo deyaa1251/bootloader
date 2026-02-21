@@ -25,9 +25,10 @@ module xbar_main (
   input  tlul_pkg::tl_d2h_t tl_sram_i,
   output tlul_pkg::tl_h2d_t tl_uart_o,
   input  tlul_pkg::tl_d2h_t tl_uart_i,
+  //Added by Deyaa Al-Khateeb 17th of feb 2025
   output tlul_pkg::tl_h2d_t tl_spi_host_o,
   input  tlul_pkg::tl_d2h_t tl_spi_host_i,
-
+  //end
   input prim_mubi_pkg::mubi4_t scanmode_i
 );
 

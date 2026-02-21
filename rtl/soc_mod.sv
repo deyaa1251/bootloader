@@ -13,9 +13,13 @@ module soc_mod #(
   output logic spi_sck_en_o,
   output logic spi_csb_o,
   output logic spi_csb_en_o,
-  output logic spi_sd_o,
-  output logic spi_sd_en_o,
-  input logic spi_sd_i
+
+  
+  // Added by Deyaa Al-khatib 17th of Feb 11PM
+  output logic [3:0] spi_sd_o,
+  output logic [3:0] spi_sd_en_o,
+  input  logic [3:0] spi_sd_i
+  // End of the addition
 
 );
   // Local parameters.
@@ -146,12 +150,12 @@ module soc_mod #(
     .cio_csb_en_o(spi_csb_en_o),
     .cio_sd_o(spi_sd_o),
     .cio_sd_en_o(spi_sd_en_o),
-    .cio_sd_i(spi_sd_i),
+    .cio_sd_i(spi_sd_i), // Added by Deyaa Al-khatib 17th of Feb 11PM // End of the addition
 
-    .alert_rx_i(),
+    .alert_rx_i(prim_alert_pkg::ALERT_RX_DEFAULT),
     .alert_tx_o(),
 
-    .passthrough_i(),
+    .passthrough_i(spi_device_pkg::PASSTHROUGH_REQ_DEFAULT),
     .passthrough_o(),
     
     .intr_error_o(),
@@ -202,9 +206,10 @@ module soc_mod #(
   tlul_pkg::tl_d2h_t tl_sram_d2h;
   tlul_pkg::tl_h2d_t tl_uart_h2d;
   tlul_pkg::tl_d2h_t tl_uart_d2h;
+  //Added by Deyaa Al-khateeb
   tlul_pkg::tl_d2h_t tl_spi_host_d2h;
-  tlul_pkg::tl_d2h_t tl_spi_host_h2d;
-
+  tlul_pkg::tl_h2d_t tl_spi_host_h2d;
+  // End of addition
 
   // Our main data bus.
   xbar_main xbar (
@@ -229,7 +234,10 @@ module soc_mod #(
 
 
   // TileLink host adapter to connect Ibex to bus.
-  tlul_adapter_host ibex_lsu_host_adapter (
+  tlul_adapter_host #(
+    .EnableCmdIntgGen(1),
+    .EnableDataIntgGen(1)
+  ) ibex_lsu_host_adapter (
     .clk_i,
     .rst_ni,
 

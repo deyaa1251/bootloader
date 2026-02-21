@@ -28,6 +28,9 @@ filesets:
     files:
       - dv/top_verilator.sv: { file_type: systemVerilogSource }
       - dv/top_verilator.cc: { file_type: cppSource }
+      # Added by Deyaa Al-khatib 17th of Feb 11PM
+      - dv/spiflash.v: { file_type: verilogSource }
+      # End of the addition
 
 parameters:
   # For value definition, please see ip/prim/rtl/prim_pkg.sv
@@ -62,6 +65,12 @@ targets:
           - '-LDFLAGS "-pthread -lutil -lelf"'
           - "-Wno-WIDTHEXPAND"
           - "-Wno-WIDTHTRUNC"
+          - "-Wno-UNOPTFLAT" #Added by Deyaa Alkhateeb on 17th of Feb 2026
+          # Added by Deyaa Al-khatib 17th of Feb 11PM
+          - "--no-timing" # spiflash.v uses #1 delays for modeling; ignore for functional sim
+          - "-Wno-TIMESCALEMOD"    # spiflash.v has timescale, other modules don't
+          - "-Wno-CASEINCOMPLETE"  # spiflash.v mode case doesn't cover all 4-bit values
+          # End of the addition
           # RAM primitives wider than 64bit (required for ECC) fail to build in
           # Verilator without increasing the unroll count (see Verilator#1266)
           - "--unroll-count 72"

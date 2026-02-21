@@ -52,14 +52,15 @@
         size_byte: "0x00001000",
       }]
     }
-
-    
+    //end
   ],
   connections: {
     ibex_lsu: [
       "sram",
       "uart",
+      //Added by Deyaa Al-Khati, 17th of feb 2026
       "spi_host",
+      //end
     ],
   },
 }
