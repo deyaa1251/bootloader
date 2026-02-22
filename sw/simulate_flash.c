@@ -74,13 +74,13 @@ void spi_transmit_byte(uint8_t byte){
     DEV_WRITE(SPI_HOST_TXDATA, byte);
 }
 
-void spi_send_command(uint16_t len, uint8_t segment){
+void spi_send_command(uint16_t len, uint8_t segment, uint8_t speed, uint8_t direction){
     uint32_t command;
     if (segment) {
-    command = (0x2 << 12) | (0x0 << 10) | (0x1 << 9) | (len - 1<< 0);
+    command = (direction << 12) | (speed << 10) | (0x1 << 9) | ((len - 1)<< 0);
     }
     else{
-    command = (0x2 << 12) | (0x0 << 10) | (0x0 << 9) | (len - 1<< 0); 
+    command = (direction << 12) | (speed << 10) | (0x0 << 9) | ((len -1)<< 0); 
     }
     //WRITE 1 TO CISD TO COMMUNICATE WITH FLASH
     DEV_WRITE(SPI_HOST_CSID, 0x0);
@@ -88,8 +88,8 @@ void spi_send_command(uint16_t len, uint8_t segment){
     spi_wait_ready();
 }
 
-void spi_recieve_command(uint16_t len){
-    uint32_t command = (0x1 << 12) | (0x0 << 10) | (0x0 << 9) | (len -1 << 0); 
+void spi_recieve_command(uint16_t len, uint8_t speed){
+    uint32_t command = (0x1 << 12) | (speed << 10) | (0x0 << 9) | ((len -1) << 0); 
 
     DEV_WRITE(SPI_HOST_CSID, 0x0);
     DEV_WRITE(SPI_HOST_COMMAND, command);
@@ -98,6 +98,7 @@ void spi_recieve_command(uint16_t len){
 
 uint32_t spi_read_rxdata(){
     uint32_t recieved = DEV_READ(SPI_HOST_RXDATA);
+    recieved = __builtin_bswap32(recieved);
     return recieved;
 }
 void uart_init(){
@@ -119,23 +120,37 @@ void print_hex32(uint32_t val){
     for (int i = 28; i >= 0; i -= 4)
         uart_putc(hex[(val >> i) & 0xF]);
 }
+
+void transmit_on_quad(){
+
+}
+
+
+
+
 void main(){
     uart_init();
     spi_init();
 
     // Power up flash
     spi_transmit_byte(0xab);
-    spi_send_command(1, 0);
+    spi_send_command(1, 0, 0, 2);
 
     // Send READ command + address 0x000000
-    spi_transmit_byte(0x03);
-    spi_transmit_byte(0x00);
-    spi_transmit_byte(0x00);
-    spi_transmit_byte(0x00);
-    spi_send_command(4, 1);
+    spi_transmit_byte(0xEB);
+    spi_send_command(1, 1, 0, 2);
 
+    spi_transmit_byte(0x00);
+    spi_transmit_byte(0x00);
+    spi_transmit_byte(0x00);
+    spi_transmit_byte(0x00);
+    spi_send_command(4, 1, 2, 2);
+
+
+    // Dummy cycles 
+    spi_send_command(8, 1, 2, 0);
     // Clock in 4 bytes from flash
-    spi_recieve_command(4);
+    spi_recieve_command(4, 2);
     uint32_t received = spi_read_rxdata();
 
     // Print result
@@ -148,4 +163,5 @@ void main(){
         uart_print("PASS\n");
     else
         uart_print("FAIL\n");
+
 }

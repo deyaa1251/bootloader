@@ -67,6 +67,7 @@ void spi_send_command(){
 }
 
 
+
 void main(){
     spi_init();
     spi_transmit_byte(0x44);
