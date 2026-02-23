@@ -12,7 +12,7 @@ A complete System-on-Chip (SoC) built around the lowRISC Ibex RISC-V processor w
 - [Building and Simulation](#building-and-simulation)
 - [Address Map](#address-map)
 - [Documentation](#documentation)
-- [Bootloader](#run)
+- [Bootloader](#bootloader)
 
 ---
 
@@ -748,11 +748,203 @@ See vendor IP documentation for full register definitions:
 
 ---
 
-## Run
+## Bootloader
+
+The bootloader is implemented in [`sw/simulate_flash.c`](sw/simulate_flash.c). It runs entirely from SRAM, reads application firmware from the external SPI flash, validates it, copies it to a dedicated SRAM region, and jumps to it.
+
+### Quick Start
+
 ```bash
-   sw/build.sh
-   ./build/marno_soc_main_0/sim-verilator/Vtop_verilator -E helloworld.elf -c 200000 -t
-   ```
+sw/build.sh
+./build/marno_soc_main_0/sim-verilator/Vtop_verilator -E hello_world.elf -c 50000
+cat uart0.log
+```
 
+Expected output:
+```
+MAGIC=B007C0DE
+MAGIC OK
+SIZE=00000004
+SIZE OK
+CRC=E5AE7AEE
+CRC OK
+```
 
+---
 
+### Boot Flow
+
+```
+Power on
+  └─ boot.S: zero registers, set stack, clear BSS, call main()
+       └─ uart_init()          — configure UART at 921600 baud
+       └─ spi_init()           — reset → configure → enable SPI host
+       └─ powerup_flash()      — send 0xAB release-from-powerdown to flash
+       └─ flash_read_word(0x00000000) — read magic
+       └─ validate magic == 0xB007C0DE
+       └─ flash_read_word(0x00000004) — read size
+       └─ validate size: non-zero, ≤64KB, multiple of 4
+       └─ flash_read_word(0x00000008) — read stored CRC32
+       └─ copy loop: flash[0x0C .. 0x0C+size] → SRAM[APP_BASE]
+       └─ compute CRC32 over SRAM copy
+       └─ compare computed CRC == stored CRC
+       └─ disable SPI host
+       └─ jump to APP_BASE (0x00110000)
+```
+
+---
+
+### Flash Image Format
+
+The flash image must follow this exact header layout:
+
+```
+Offset 0x00: [magic   4 bytes] — 0xB007C0DE ("BOOTCODE"), little-endian
+Offset 0x04: [size    4 bytes] — byte count of application, little-endian
+Offset 0x08: [crc32   4 bytes] — CRC32 of application bytes only, little-endian
+Offset 0x0C: [app bytes...]   — raw application binary
+```
+
+The `firmware.hex` file is loaded by `spiflash.v` via `$readmemh`. Each line is one byte in hex. Example for a 4-byte application (`0xCAFEBABE`):
+
+```
+DE        ← magic byte 0
+C0        ← magic byte 1
+07        ← magic byte 2
+B0        ← magic byte 3
+04        ← size byte 0  (4 bytes, little-endian)
+00        ← size byte 1
+00        ← size byte 2
+00        ← size byte 3
+EE        ← CRC32 byte 0 (0xE5AE7AEE, little-endian)
+7A        ← CRC32 byte 1
+AE        ← CRC32 byte 2
+E5        ← CRC32 byte 3
+BE        ← app byte 0  (0xCAFEBABE, little-endian)
+BA        ← app byte 1
+FE        ← app byte 2
+CA        ← app byte 3
+```
+
+---
+
+### Features
+
+#### 1. Magic Number Validation
+
+The first 4 bytes of flash must equal `0xB007C0DE` ("BOOTCODE"). This is a handshake constant agreed upon between the flash programmer and the bootloader. Any other value halts with `ERR: BAD MAGIC`. This prevents the CPU from jumping to random data after a blank or partially-programmed flash.
+
+#### 2. Size Validation
+
+The size field is validated against three conditions:
+- Non-zero (empty image)
+- Does not exceed `MAX_IMG_SIZE` (64 KB)
+- Is a multiple of 4 (the copy loop reads 32-bit words; an unaligned size would silently miss the final bytes)
+
+#### 3. CRC32 Image Integrity
+
+After copying the application to SRAM, the bootloader recomputes CRC32 (IEEE 802.3 polynomial `0xEDB88320`) over the copied bytes and compares it against the value stored in the flash header. A mismatch means the flash data was corrupted either during programming or in storage, and halts with `ERR: BAD CRC`.
+
+The CRC32 lookup table is precomputed at compile time as a `static const uint32_t crc32_table[256]` array — zero runtime cost at boot. The algorithm:
+
+```
+crc = 0xFFFFFFFF
+for each byte:
+    idx = (crc XOR byte) & 0xFF
+    crc = (crc >> 8) XOR table[idx]
+return crc XOR 0xFFFFFFFF
+```
+
+The `0xFFFFFFFF` initialization catches leading-zero corruption. The final XOR catches trailing-zero corruption.
+
+#### 4. SRAM Copy
+
+The application is copied word-by-word from flash to `APP_BASE` (`0x00110000`):
+
+```c
+volatile uint32_t *dst = (volatile uint32_t *)APP_BASE;
+for (int32_t i = 0; i < size/4; i++)
+    dst[i] = flash_read_word(HEADER_SIZE + i*4);
+```
+
+`APP_BASE` is placed 64 KB above the bootloader code base (`0x00100000`), safely above the bootloader's own code, stack, and BSS. The bootloader itself occupies only ~1.2 KB of SRAM.
+
+#### 5. Clean Handoff
+
+Before jumping, the SPI host is disabled by writing 0 to the CONTROL register. This ensures the application starts with known peripheral state rather than inheriting a partially-configured SPI transaction.
+
+#### 6. Jump to Application
+
+The jump is a C function pointer call:
+
+```c
+void (*app_entry)(void) = (void (*)(void))APP_BASE;
+app_entry();
+```
+
+The CPU transfers control to `APP_BASE`. The application is responsible for reinitializing any peripherals it needs.
+
+---
+
+### Flash Model (`dv/spiflash.v`)
+
+The behavioral SPI flash model simulates a Quad SPI NOR flash device in Verilog. It is instantiated in the Verilator testbench (`dv/top_verilator.sv`) and connected to the SoC's SPI signals.
+
+**Key behaviors:**
+
+| Feature | Detail |
+|---|---|
+| Storage | `$readmemh` loads `firmware.hex` at simulation start |
+| Protocol | Standard SPI for command/address, Quad SPI for data |
+| Commands | `0xAB` power-up, `0xEB` fast-read quad I/O |
+| Addressing | 24-bit (3-byte) address, MSB first |
+| Dummy cycles | 8 dummy cycles after address in `0xEB` mode |
+| CS behavior | Deasserting CS resets byte counter and bit counter |
+| Byte order | First received byte → RXDATA bits [7:0] (ByteOrder=1 in SPI Host) |
+| Data width | 4 bits per clock cycle in QSPI read mode |
+
+**`0xEB` Fast-Read Quad I/O transaction sequence:**
+
+```
+CS low
+  → 1 byte:  opcode 0xEB         (standard SPI, TX)
+  → 3 bytes: address MSB first   (quad SPI, TX)
+  → 1 byte:  mode byte 0x00      (quad SPI, TX)
+  → 8 cycles: dummy              (quad SPI, no data)
+  → 4 bytes: data from flash     (quad SPI, RX)
+CS high
+```
+
+**TXFIFO packing rule (critical):** The SPI Host reads **one 32-bit word** per TX segment regardless of segment length in bytes. For a 4-byte segment, one word is consumed with bytes packed as `[byte0=bits7:0, byte1=bits15:8, byte2=bits23:16, byte3=bits31:24]`. Writing 4 separate `spi_transmit_byte()` calls for a 4-byte segment leaves 3 orphaned words in the TXFIFO that corrupt the next transaction. The address must be packed into one word via a single `DEV_WRITE(SPI_HOST_TXDATA, packed)`.
+
+---
+
+### Future Plan: XIP (Execute In Place)
+
+**What XIP means:** Instead of copying firmware to SRAM first, the CPU would fetch instructions directly from the SPI flash over the SPI bus — executing from flash in place without a staging copy.
+
+**Why XIP is not supported in this design:**
+
+The fundamental constraint is how the Ibex instruction bus is wired in `soc_mod.sv`:
+
+```
+Ibex instruction bus → directly → SRAM port B
+```
+
+The instruction bus has no path to the SPI host. It is hardwired to the SRAM. The SPI host is a **memory-mapped peripheral** — it responds to *data bus* transactions (register reads and writes). It is not a memory bus master and cannot participate in instruction fetches.
+
+True XIP requires a dedicated **SPI flash memory controller** that:
+1. Sits between the CPU instruction bus and the SPI flash
+2. Translates instruction fetch addresses to SPI `0xEB` transactions automatically
+3. Exposes the flash as a flat read-only address window (e.g., `0x20000000` - `0x2FFFFFFF`)
+4. Handles caching/prefetch to hide SPI latency (SPI at 1 MHz is ~8× slower than a 50 MHz SRAM)
+
+In OpenTitan this is handled by the **SPI Device** peripheral in passthrough/flash mode, not the SPI Host. Adding XIP to this SoC would require:
+- A new SPI flash controller RTL module connected to the Ibex instruction bus
+- A second chip select path to the flash
+- An address decoder update to route the XIP region through the controller
+- Potential cache or line buffer to make instruction fetch latency acceptable
+
+This is planned as a future phase once the bare-metal driver layer and FPGA port are complete.
+
+---
