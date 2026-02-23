@@ -15,3 +15,9 @@ uart0.log
 boot.o
 hello_world.o
 hello_world.elf
+
+uart.o
+text.txt 
+spi_test.o 
+simulate_flash.o
+hello_world.map
