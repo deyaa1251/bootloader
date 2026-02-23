@@ -747,32 +747,4 @@ See vendor IP documentation for full register definitions:
 
 ---
 
-## License
 
-This project integrates multiple components with different licenses:
-
-- **Ibex Core**: Apache 2.0 (lowRISC)
-- **OpenTitan IP**: Apache 2.0 (lowRISC/OpenTitan)
-- **Custom RTL/Firmware**: See individual file headers
-
-See `vendor/lowrisc_ibex/LICENSE` and `vendor/lowrisc_ip/LICENSE` for details.
-
----
-
-## Contributing
-
-Contributions are welcome! When modifying vendored IP, clearly mark changes with comments:
-
-```systemverilog
-// Added by <Your Name> <Date> <Time>
-<your modifications>
-// End of the addition
-```
-
-This makes it easier to track local changes and rebase when updating vendor dependencies.
-
----
-
-## Contact
-
-For questions or issues, please open a GitHub issue or contact the repository maintainer.
