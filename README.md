@@ -12,6 +12,7 @@ A complete System-on-Chip (SoC) built around the lowRISC Ibex RISC-V processor w
 - [Building and Simulation](#building-and-simulation)
 - [Address Map](#address-map)
 - [Documentation](#documentation)
+- [Bootloader](#run)
 
 ---
 
@@ -746,5 +747,12 @@ See vendor IP documentation for full register definitions:
 - [GTKWave User Guide](http://gtkwave.sourceforge.net/)
 
 ---
+
+## Run
+```bash
+   sw/build.sh
+   ./build/marno_soc_main_0/sim-verilator/Vtop_verilator -E helloworld.elf -c 200000 -t
+   ```
+
 
 
