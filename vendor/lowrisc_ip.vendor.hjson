@@ -25,6 +25,7 @@
         {from: "hw/ip/lc_ctrl",      to: "ip/lc_ctrl"}
         {from: "hw/ip/spi_host",     to: "ip/spi_host", patch_dir: "spi_host"}
         {from: "hw/ip/spi_device",   to: "ip/spi_device", patch_dir: "spi_device"}
+        {from: "hw/ip/rv_dm,         to: "ip/rv_dm", patch_dir: "rv_dm"}
         //end
         {from: "hw/ip/prim_generic", to: "ip/prim_generic"}
 
