@@ -56,7 +56,6 @@ firmware/
 ├── sw/                          # Firmware and software
 │   ├── boot.S                   # Assembly boot code (reset handler, BSS init)
 │   ├── link.ld                  # Linker script (memory layout)
-│   ├── hello_world.c            # Example: UART + SPI flash read
 │   ├── spi_test.c               # SPI controller test firmware
 │   ├── simulate_flash.c         # Flash simulation test
 │   ├── build.sh                 # Firmware build script
@@ -459,7 +458,6 @@ Firmware is written in C with a minimal runtime (no OS, bare-metal). The build p
 |------|---------|
 | [`sw/boot.S`](sw/boot.S) | Assembly startup code: reset vector, register init, BSS clearing |
 | [`sw/link.ld`](sw/link.ld) | Linker script: defines memory layout and section placement |
-| [`sw/hello_world.c`](sw/hello_world.c) | Example firmware: UART init, SPI init, flash read |
 | [`sw/spi_test.c`](sw/spi_test.c) | SPI controller test (basic read/write) |
 | [`sw/simulate_flash.c`](sw/simulate_flash.c) | Flash simulation test (power-up sequence) |
 | [`sw/build.sh`](sw/build.sh) | Build script: compile → link → objcopy → elf2vmem |
@@ -504,51 +502,6 @@ SECTIONS
    - Call `main()`
 3. **Application Code**: `hello_world.c` or other firmware
 
-### Example: hello_world.c
-
-The [`hello_world.c`](sw/hello_world.c) firmware demonstrates:
-1. UART initialization (921600 baud)
-2. SPI host initialization (1 MHz clock, quad SPI mode)
-3. SPI flash power-up sequence
-4. Reading 4 bytes from flash address `0x00000000`
-5. Printing results to UART
-
-**Register Definitions:**
-```c
-#define UART_BASE     (0x80000000)
-#define SPI_HOST_BASE (0x40300000)
-
-#define UART_TX_REG         (0x1C)
-#define SPI_HOST_CONTROL    (0x10)
-#define SPI_HOST_CONFIGOPTS (0x18)
-#define SPI_HOST_COMMAND    (0x20)
-// ... etc
-```
-
-**Key Functions:**
-- `uart_init()`: Configure baud rate and enable UART
-- `uart_putchar()`: Polled UART transmit (wait for TXFULL=0)
-- `spi_init()`: Enable SPI, set clock divider, configure CS timing
-- `spi_wait_ready()`: Poll STATUS.READY bit
-- `spi_command()`: Issue SPI transaction (TX/RX/BIDIR)
-
-### Building Firmware
-
-```bash
-cd sw/
-./build.sh hello_world.c
-```
-
-**Build Steps:**
-1. Compile: `riscv32-unknown-elf-gcc -march=rv32imc -mabi=ilp32 ...`
-2. Link: `riscv32-unknown-elf-gcc -T link.ld boot.o hello_world.o -o hello_world.elf`
-3. Convert: `elf2vmem` (Python script) converts ELF → `.vmem` format
-4. Output: `hello_world.vmem` (Verilog `$readmemh` compatible)
-
-**Toolchain Requirements:**
-- RISC-V GCC (`riscv32-unknown-elf-gcc`)
-- Python 3.x (for `elf2vmem`)
-- Binutils (`objdump`, `size`)
 
 ### Register Access Macros
 
