@@ -13,6 +13,7 @@ A complete System-on-Chip (SoC) built around the lowRISC Ibex RISC-V processor w
 - [Address Map](#address-map)
 - [Documentation](#documentation)
 - [Bootloader](#bootloader)
+- [Run](#run)
 
 ---
 
@@ -901,3 +902,17 @@ In OpenTitan this is handled by the **SPI Device** peripheral in passthrough/fla
 This is planned as a future phase once the bare-metal driver layer and FPGA port are complete.
 
 ---
+
+## run
+
+```
+pip -m .venv/bin/activate
+pip install -r python-requirements.txt
+pip install "setuptools<81"
+fusesoc --cores-root=. run --target=sim --tool=verilator --setup --build marno:soc:main
+chmod +x build.sh
+sw/build
+./build/marno_soc_main_0/sim-verilator/Vtop_verilator -E hello_world.elf -c 2000000
+cat uart0.log
+```
+
