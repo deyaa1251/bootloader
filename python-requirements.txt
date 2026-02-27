@@ -11,6 +11,7 @@ packaging
 pyyaml
 setuptools
 wheel
+mkdocs-material
 
 # Development version of edalize until all our changes are upstream
 git+https://github.com/lowRISC/edalize.git@ot

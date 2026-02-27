@@ -294,8 +294,30 @@ int main(){
         dst[i] = flash_read_word(HEADER_SIZE + i*4);
     }
 
+    // DEBUG: compute partial CRC over first 4 bytes manually
+    // Python says first 4 bytes CRC = 0xF453EB4C
+    {
+        const uint8_t *dbg = (const uint8_t *)APP_BASE;
+        uint32_t crc = 0xFFFFFFFF;
+        for (int k = 0; k < 4; k++) {
+            uint32_t idx = (crc ^ dbg[k]) & 0xFF;
+            crc = (crc >> 8) ^ crc32_table[idx];
+        }
+        uart_print("CRC4="); print_hex32(crc ^ 0xFFFFFFFF); uart_putc('\n');
+        // also print what size is right before the call
+        uart_print("SZ="); print_hex32(size); uart_putc('\n');
+        // print last word
+        uart_print("APP[53]="); print_hex32(dst[53]); uart_putc('\n');
+    }
+
     //Verify CRC
     uint32_t computed_crc = crc32_compute((const uint8_t *)APP_BASE, size, crc32_table);
+    uart_print("STORED=");
+    print_hex32(stored_crc);
+    uart_putc('\n');
+    uart_print("COMPUTED=");
+    print_hex32(computed_crc);
+    uart_putc('\n');
     uart_print("CRC=");
     print_hex32(computed_crc);
     uart_putc('\n');

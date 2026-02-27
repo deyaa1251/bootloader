@@ -20,6 +20,20 @@
       xbar:  false,
       pipeline: false,
     },
+     { name:  "rv_dm_sba", // Load store unit
+      type:  "host",
+      clock: "clk_i",
+      reset: "rst_ni",
+      xbar:  false,
+      pipeline: false,
+    }, 
+    { name:  "ibex_instr", // instruction bus
+      type:  "host",
+      clock: "clk_i",
+      reset: "rst_ni",
+      xbar:  false,
+      pipeline: false,
+    },
     { name:  "sram", // Internal memory
       type:  "device",
       clock: "clk_i",
@@ -52,16 +66,46 @@
         size_byte: "0x00001000",
       }]
     }
+    //Added by Deyaa Alkhateeb 24th of feb 2026 9:30 AM
+    {
+      name: "rv_dm_mem",
+      type: "device",
+      clock: "clk_i",
+      reset: "rst_ni"
+      xbar: false,
+      addr_range: [{
+        base_addr: "0x00010000",
+        size_byte: "0x00001000",
+      }]
+    }
+    {
+      name: "rv_dm_regs",
+      type: "device",
+      clock: "clk_i",
+      reset: "rst_ni"
+      xbar: false,
+      addr_range: [{
+        base_addr: "0x40400000",
+        size_byte: "0x00001000",
+      }]
+    }
     //end
   ],
+
+    //Added by Deyaa Alkhateeb 24th of feb 2026 
+    
   connections: {
     ibex_lsu: [
       "sram",
       "uart",
       //Added by Deyaa Al-Khati, 17th of feb 2026
+      "rv_dm_mem",
+      "rv_dm_regs",
       "spi_host",
       //end
     ],
+    ibex_instr: ["sram", "rv_dm_mem"],
+    rv_dm_sba: ["sram"]
   },
 }
 

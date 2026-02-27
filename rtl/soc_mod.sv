@@ -18,8 +18,15 @@ module soc_mod #(
   // Added by Deyaa Al-khatib 17th of Feb 11PM
   output logic [3:0] spi_sd_o,
   output logic [3:0] spi_sd_en_o,
-  input  logic [3:0] spi_sd_i
+  input  logic [3:0] spi_sd_i,
   // End of the addition
+
+  // Added by Deyaa Al-khatib 25th of Feb 11PM
+  input  logic tck_i,
+  input  logic tms_i,
+  input  logic tdi_i,
+  output logic tdo_o
+
 
 );
   // Local parameters.
@@ -45,18 +52,24 @@ module soc_mod #(
   logic [DataWidth-1:0]     sram_data_wdata;
   logic                     sram_data_rvalid;
   logic [DataWidth-1:0]     sram_data_rdata;
-  logic                     sram_instr_req;
-  logic [DataWidth-1:0]     sram_instr_addr;
-  logic                     sram_instr_rvalid;
-  logic [DataWidth-1:0]     sram_instr_rdata;
-
+  logic                     ibex_instr_req;
+  logic [DataWidth-1:0]     ibex_instr_addr;
+  logic                     ibex_instr_rvalid;
+  logic [DataWidth-1:0]     ibex_instr_rdata;
+  logic                     ibex_instr_gnt;
+  jtag_pkg::jtag_req_t jtag_req;
+  jtag_pkg::jtag_rsp_t jtag_rsp;
+  logic                debug_req;
   // Instantiate our Ibex CPU.
   ibex_top_tracing #(
     .MHPMCounterNum  ( 10                  ),
     .RV32M           ( ibex_pkg::RV32MFast ),
     .RV32B           ( ibex_pkg::RV32BNone ),
-    .DbgTriggerEn    ( 1'b0                ),
-    .DbgHwBreakNum   ( 0                   )
+    .DbgTriggerEn    ( 1'b1                ),
+    .DbgHwBreakNum   ( 1                   ),
+    .DmHaltAddr      ( 32'h00010800        ),
+    .DmExceptionAddr ( 32'h00010808        ),
+    .DmBaseAddr      ( 32'h00010000        )
   ) u_ibex_top_tracing (
     .clk_i,
     .rst_ni,
@@ -69,11 +82,11 @@ module soc_mod #(
     // First instruction executed is at 0x0 + 0x80.
     .boot_addr_i (32'h00100000),
 
-    .instr_req_o        (sram_instr_req),
-    .instr_gnt_i        (sram_instr_req),
-    .instr_rvalid_i     (sram_instr_rvalid),
-    .instr_addr_o       (sram_instr_addr),
-    .instr_rdata_i      (sram_instr_rdata),
+    .instr_req_o        (ibex_instr_req),
+    .instr_gnt_i        (ibex_instr_gnt),
+    .instr_rvalid_i     (ibex_instr_rvalid),
+    .instr_addr_o       (ibex_instr_addr),
+    .instr_rdata_i      (ibex_instr_rdata),
     .instr_rdata_intg_i ('0),
     .instr_err_i        ('0),
 
@@ -100,7 +113,7 @@ module soc_mod #(
     .scramble_nonce_i     ('0),
     .scramble_req_o       ( ),
 
-    .debug_req_i         ('0),
+    .debug_req_i         (debug_req),
     .crash_dump_o        ( ),
     .double_fault_seen_o ( ),
 
@@ -178,30 +191,23 @@ module soc_mod #(
     .a_wmask_i (sram_data_wmask),
     .a_rdata_o (sram_data_rdata),
 
-    .b_req_i   (sram_instr_req),
+    .b_req_i   (1'b0),
     .b_write_i (1'b0),
-    .b_addr_i  (sram_instr_addr[SramAddrWidth-1+AddrOffset:AddrOffset]),
-    .b_wdata_i (DataWidth'(0)),
-    .b_wmask_i (DataWidth'(0)),
-    .b_rdata_o (sram_instr_rdata),
+    .b_addr_i  (1'b0),
+    .b_wdata_i (1'b0),
+    .b_wmask_i (1'b0),
+    .b_rdata_o (),
 
     .cfg_i ('0)
   );
 
-  // Single-cycle read response.
-  always_ff @(posedge clk_i or negedge rst_ni) begin
-    if (!rst_ni) begin
-      sram_data_rvalid  <= '0;
-      sram_instr_rvalid <= '0;
-    end else begin
-      sram_data_rvalid <= sram_data_req & ~sram_data_we;
-      sram_instr_rvalid <= sram_instr_req;
-    end
-  end
+
 
   // TileLink signals.
   tlul_pkg::tl_h2d_t tl_ibex_lsu_h2d;
   tlul_pkg::tl_d2h_t tl_ibex_lsu_d2h;
+  tlul_pkg::tl_h2d_t tl_ibex_instr_h2d;
+  tlul_pkg::tl_d2h_t tl_ibex_instr_d2h; 
   tlul_pkg::tl_h2d_t tl_sram_h2d;
   tlul_pkg::tl_d2h_t tl_sram_d2h;
   tlul_pkg::tl_h2d_t tl_uart_h2d;
@@ -210,6 +216,30 @@ module soc_mod #(
   tlul_pkg::tl_d2h_t tl_spi_host_d2h;
   tlul_pkg::tl_h2d_t tl_spi_host_h2d;
   // End of addition
+  //Added by Deyaa Al-Khateeb on 25th of Feb 2026
+  tlul_pkg::tl_h2d_t tl_rv_dm_sba_h2d;
+  tlul_pkg::tl_d2h_t tl_rv_dm_sba_d2h;
+  tlul_pkg::tl_h2d_t tl_rv_dm_mem_h2d;
+  tlul_pkg::tl_d2h_t tl_rv_dm_mem_d2h;
+  tlul_pkg::tl_h2d_t tl_rv_dm_regs_h2d;
+  tlul_pkg::tl_d2h_t tl_rv_dm_regs_d2h;
+
+
+ always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) begin
+      sram_data_rvalid <= '0;
+    end else begin
+      sram_data_rvalid <= sram_data_req & ~sram_data_we;
+    end
+  end
+  
+
+
+
+
+  assign jtag_req = '{tck: tck_i, tms: tms_i, trst_n: 1'b1, tdi: tdi_i};
+  assign tdo_o    = jtag_rsp.tdo;
+
 
   // Our main data bus.
   xbar_main xbar (
@@ -228,7 +258,14 @@ module soc_mod #(
     .tl_uart_i (tl_uart_d2h),
     .tl_spi_host_o (tl_spi_host_h2d),
     .tl_spi_host_i (tl_spi_host_d2h),
-
+    .tl_ibex_instr_i (tl_ibex_instr_h2d),
+    .tl_ibex_instr_o (tl_ibex_instr_d2h),
+    .tl_rv_dm_mem_o  (tl_rv_dm_mem_h2d),
+    .tl_rv_dm_mem_i  (tl_rv_dm_mem_d2h),
+    .tl_rv_dm_regs_o (tl_rv_dm_regs_h2d),
+    .tl_rv_dm_regs_i (tl_rv_dm_regs_d2h),
+    .tl_rv_dm_sba_i  (tl_rv_dm_sba_h2d),
+    .tl_rv_dm_sba_o  (tl_rv_dm_sba_d2h),
     .scanmode_i (prim_mubi_pkg::MuBi4False)
   );
 
@@ -259,7 +296,31 @@ module soc_mod #(
     .tl_o         (tl_ibex_lsu_h2d),
     .tl_i         (tl_ibex_lsu_d2h)
   );
+  tlul_adapter_host #(
+      .EnableCmdIntgGen(1),
+      .EnableDataIntgGen(1)
+  ) ibex_instr_host_adapter (
+      .clk_i,
+      .rst_ni,
 
+      .req_i        (ibex_instr_req),
+      .gnt_o        (ibex_instr_gnt),
+      .addr_i       (ibex_instr_addr),
+      .we_i         (1'b0),
+      .wdata_i      (1'b0),
+      .wdata_intg_i (1'b0),
+      .be_i         (4'hF),
+      .instr_type_i (prim_mubi_pkg::MuBi4True),
+
+      .valid_o      (ibex_instr_rvalid),
+      .rdata_o      (ibex_instr_rdata),
+      .rdata_intg_o (),
+      .err_o        (),
+      .intg_err_o   (),
+
+      .tl_o         (tl_ibex_instr_h2d),
+      .tl_i         (tl_ibex_instr_d2h)
+    );
   // TileLink device adapter to connect SRAM to bus.
   tlul_adapter_sram #(
     .SramAw           ( SramAddrWidth - AddrOffset ),
@@ -294,5 +355,36 @@ module soc_mod #(
     .readback_error_o           (),
     .wr_collision_i             (1'b0),
     .write_pending_i            (1'b0)
+  );
+
+
+   rv_dm #(
+    .IdcodeValue (32'h00000001)
+  ) u_rv_dm (
+    .clk_i,
+    .clk_lc_i             (clk_i),
+    .rst_ni,
+    .rst_lc_ni            (rst_ni),
+    .next_dm_addr_i       ('0),
+    .lc_hw_debug_en_i     (lc_ctrl_pkg::On),
+    .lc_dft_en_i          (lc_ctrl_pkg::Off),
+    .pinmux_hw_debug_en_i (lc_ctrl_pkg::On),
+    .otp_dis_rv_dm_late_debug_i (prim_mubi_pkg::MuBi8True),
+    .scanmode_i           (prim_mubi_pkg::MuBi4False),
+    .scan_rst_ni          (1'b1),
+    .ndmreset_req_o       (),
+    .dmactive_o           (),
+    .debug_req_o          (debug_req),
+    .unavailable_i        (1'b0),
+    .regs_tl_d_i          (tl_rv_dm_regs_h2d),
+    .regs_tl_d_o          (tl_rv_dm_regs_d2h),
+    .mem_tl_d_i           (tl_rv_dm_mem_h2d),
+    .mem_tl_d_o           (tl_rv_dm_mem_d2h),
+    .sba_tl_h_o           (tl_rv_dm_sba_h2d),
+    .sba_tl_h_i           (tl_rv_dm_sba_d2h),
+    .alert_rx_i           (prim_alert_pkg::ALERT_RX_DEFAULT),
+    .alert_tx_o           (),
+    .jtag_i               (jtag_req),
+    .jtag_o               (jtag_rsp)
   );
 endmodule
