@@ -500,7 +500,7 @@ SECTIONS
    - Set stack pointer to `_stack_start`
    - Clear `.bss` section (zero-initialized data)
    - Call `main()`
-3. **Application Code**: `hello_world.c` or other firmware
+3. **Application Code**: `simulate_flash.c` or other firmware
 
 
 ### Register Access Macros
@@ -554,7 +554,7 @@ pip3 install fusesoc
 2. **Build Firmware**:
    ```bash
    cd sw/
-   ./build.sh hello_world.c
+   ./build.sh simulate_flash.c
    cd ..
    ```
 
