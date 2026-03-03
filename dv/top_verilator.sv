@@ -9,6 +9,12 @@ module top_verilator (input logic clk_i, rst_ni);
   logic [3:0] spi_sd_o;
   logic [3:0] spi_sd_en_o;
   logic [3:0] spi_sd_i;
+
+  logic tck;
+  logic tdi;
+  logic tms;
+  logic tdo;
+  logic ndmreset_req;
   // End of the addition
 
   // Our SoC
@@ -16,6 +22,7 @@ module top_verilator (input logic clk_i, rst_ni);
   ) u_soc_mod (
     .clk_i,
     .rst_ni,
+    .rst_sys_ni(rst_ni_combined), // Debugging rst option added
 
     .uart_rx_i (uart_rx),
     .uart_tx_o (uart_tx),
@@ -27,8 +34,13 @@ module top_verilator (input logic clk_i, rst_ni);
     // Added by Deyaa Al-khatib 17th of Feb 11PM
     .spi_sd_o    (spi_sd_o),
     .spi_sd_en_o (spi_sd_en_o),
-    .spi_sd_i    (spi_sd_i)
+    .spi_sd_i    (spi_sd_i),
     // End of the addition
+    .tck_i(tck),
+    .tms_i(tms),
+    .tdi_i(tdi),
+    .tdo_o(tdo),
+    .ndmreset_req_o(ndmreset_req)
 
   );
 
@@ -38,26 +50,40 @@ module top_verilator (input logic clk_i, rst_ni);
     .FREQ ( 50_000_000 )
   ) u_uartdpi (
     .clk_i,
-    .rst_ni,
+    .rst_ni(rst_ni_combined),
     .active(1'b1       ),
     .tx_o  (uart_rx),
     .rx_i  (uart_tx)
   );
-
+  // Added by Deyaa Al-Khatib on 25th of feb
+  jtagdpi #(
+      .Name       ("jtag0"),
+      .ListenPort (44853)
+    ) u_jtagdpi (
+      .clk_i,
+      .rst_ni,
+      .active      (1'b1),
+      .jtag_tck    (tck),
+      .jtag_tms    (tms),
+      .jtag_tdi    (tdi),
+      .jtag_tdo    (tdo),
+      .jtag_trst_n (),
+      .jtag_srst_n ()
+    );
+    // End of addition
   // Added by Deyaa Al-khatib 17th of Feb 11PM
 
   // SPI IO lines — same tristate wiring pattern used in spid_passthrough_tb.sv
-  // io0 (MOSI): spi_host drives when sd_en_o[0]=1, otherwise Z
-  // io1 (MISO): spiflash drives, spi_host reads back
-  // io2/io3:    quad lines, spi_host drives when sd_en_o[2/3]=1
+  // All 4 io lines are bidirectional in QSPI mode:
+  //   spi_host drives when sd_en_o[i]=1, spiflash drives when io_oe=1, otherwise Z
   wire spi_io0 = spi_sd_en_o[0] ? spi_sd_o[0] : 1'bz;
-  wire spi_io1;
+  wire spi_io1 = spi_sd_en_o[1] ? spi_sd_o[1] : 1'bz;
   wire spi_io2 = spi_sd_en_o[2] ? spi_sd_o[2] : 1'bz;
   wire spi_io3 = spi_sd_en_o[3] ? spi_sd_o[3] : 1'bz;
-
   // Feed all IO lines back to spi_host input
   assign spi_sd_i = {spi_io3, spi_io2, spi_io1, spi_io0};
-
+  // Debug system reset
+  wire rst_ni_combined = rst_ni & ~ndmreset_req;
   // PicoRV32 SPI flash behavioral model — plain Verilog, Verilator compatible.
   // Flash contents loaded from firmware.hex via $readmemh (or +firmware=<path> plusarg).
   spiflash u_spiflash (

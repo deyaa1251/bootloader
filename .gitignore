@@ -21,3 +21,7 @@ text.txt
 spi_test.o 
 simulate_flash.o
 hello_world.map
+*.o
+*.elf
+
+me/

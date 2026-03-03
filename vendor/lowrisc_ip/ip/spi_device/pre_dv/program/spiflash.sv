@@ -616,5 +616,4 @@ program spiflash #(
       end
   end
 
-endmodule : spiflash
-// End of the addition
+endprogram : spiflash

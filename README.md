@@ -673,9 +673,10 @@ See vendor IP documentation for full register definitions:
 ## Documentation
 
 ### Implementation Guides
-
-- **[Flash Simulation Walkthrough](docs/implementation/flash_simulation_walkthrough.md)**  
-  Complete end-to-end explanation of SPI flash simulation, from firmware register writes to Verilog flash model behavior. Includes timing diagrams and detailed dataflow.
+- ***Run Documentation***
+```
+mkdocs serve
+```
 
 ### Design Files
 

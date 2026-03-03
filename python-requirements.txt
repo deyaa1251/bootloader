@@ -9,8 +9,11 @@ importlib-resources
 mako
 packaging
 pyyaml
-setuptools
+setuptools<81
 wheel
+mkdocs-material
+pymdown-extensions
+ghp-import
 
 # Development version of edalize until all our changes are upstream
 git+https://github.com/lowRISC/edalize.git@ot

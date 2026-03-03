@@ -258,7 +258,15 @@ uint32_t crc32_compute(const uint8_t *data, uint32_t len, const uint32_t *table)
 }
 
 
+#ifdef DEBUG
+volatile int _debug_wait = 1;
+#endif
+
 int main(){
+
+#ifdef DEBUG
+    while(_debug_wait) {}
+#endif
     uart_init();
     spi_init();
     powerup_flash();
@@ -296,6 +304,12 @@ int main(){
 
     //Verify CRC
     uint32_t computed_crc = crc32_compute((const uint8_t *)APP_BASE, size, crc32_table);
+    uart_print("STORED=");
+    print_hex32(stored_crc);
+    uart_putc('\n');
+    uart_print("COMPUTED=");
+    print_hex32(computed_crc);
+    uart_putc('\n');
     uart_print("CRC=");
     print_hex32(computed_crc);
     uart_putc('\n');
