@@ -258,7 +258,15 @@ uint32_t crc32_compute(const uint8_t *data, uint32_t len, const uint32_t *table)
 }
 
 
+#ifdef DEBUG
+volatile int _debug_wait = 1;
+#endif
+
 int main(){
+
+#ifdef DEBUG
+    while(_debug_wait) {}
+#endif
     uart_init();
     spi_init();
     powerup_flash();
@@ -292,22 +300,6 @@ int main(){
     volatile uint32_t *dst = (volatile uint32_t *) APP_BASE;
     for(int32_t i = 0; i < size/4 ; i++ ){
         dst[i] = flash_read_word(HEADER_SIZE + i*4);
-    }
-
-    // DEBUG: compute partial CRC over first 4 bytes manually
-    // Python says first 4 bytes CRC = 0xF453EB4C
-    {
-        const uint8_t *dbg = (const uint8_t *)APP_BASE;
-        uint32_t crc = 0xFFFFFFFF;
-        for (int k = 0; k < 4; k++) {
-            uint32_t idx = (crc ^ dbg[k]) & 0xFF;
-            crc = (crc >> 8) ^ crc32_table[idx];
-        }
-        uart_print("CRC4="); print_hex32(crc ^ 0xFFFFFFFF); uart_putc('\n');
-        // also print what size is right before the call
-        uart_print("SZ="); print_hex32(size); uart_putc('\n');
-        // print last word
-        uart_print("APP[53]="); print_hex32(dst[53]); uart_putc('\n');
     }
 
     //Verify CRC

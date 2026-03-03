@@ -10,19 +10,26 @@
 //   -> s1n_8
 //     -> sm1_9
 //       -> sram
-//     -> uart
 //     -> sm1_10
+//       -> uart
+//     -> sm1_11
 //       -> rv_dm_mem
 //     -> rv_dm_regs
-//     -> spi_host
+//     -> sm1_12
+//       -> spi_host
 // rv_dm_sba
-//   -> sm1_9
-//     -> sram
-// ibex_instr
-//   -> s1n_11
+//   -> s1n_13
 //     -> sm1_9
 //       -> sram
 //     -> sm1_10
+//       -> uart
+//     -> sm1_12
+//       -> spi_host
+// ibex_instr
+//   -> s1n_14
+//     -> sm1_9
+//       -> sram
+//     -> sm1_11
 //       -> rv_dm_mem
 
 module xbar_main (
@@ -84,41 +91,71 @@ module xbar_main (
   tl_h2d_t tl_sm1_10_ds_h2d ;
   tl_d2h_t tl_sm1_10_ds_d2h ;
 
-  tl_h2d_t tl_s1n_11_us_h2d ;
-  tl_d2h_t tl_s1n_11_us_d2h ;
+
+  tl_h2d_t tl_sm1_11_us_h2d [2];
+  tl_d2h_t tl_sm1_11_us_d2h [2];
+
+  tl_h2d_t tl_sm1_11_ds_h2d ;
+  tl_d2h_t tl_sm1_11_ds_d2h ;
 
 
-  tl_h2d_t tl_s1n_11_ds_h2d [2];
-  tl_d2h_t tl_s1n_11_ds_d2h [2];
+  tl_h2d_t tl_sm1_12_us_h2d [2];
+  tl_d2h_t tl_sm1_12_us_d2h [2];
+
+  tl_h2d_t tl_sm1_12_ds_h2d ;
+  tl_d2h_t tl_sm1_12_ds_d2h ;
+
+  tl_h2d_t tl_s1n_13_us_h2d ;
+  tl_d2h_t tl_s1n_13_us_d2h ;
+
+
+  tl_h2d_t tl_s1n_13_ds_h2d [3];
+  tl_d2h_t tl_s1n_13_ds_d2h [3];
 
   // Create steering signal
-  logic [1:0] dev_sel_s1n_11;
+  logic [1:0] dev_sel_s1n_13;
+
+  tl_h2d_t tl_s1n_14_us_h2d ;
+  tl_d2h_t tl_s1n_14_us_d2h ;
+
+
+  tl_h2d_t tl_s1n_14_ds_h2d [2];
+  tl_d2h_t tl_s1n_14_ds_d2h [2];
+
+  // Create steering signal
+  logic [1:0] dev_sel_s1n_14;
 
 
 
   assign tl_sm1_9_us_h2d[0] = tl_s1n_8_ds_h2d[0];
   assign tl_s1n_8_ds_d2h[0] = tl_sm1_9_us_d2h[0];
 
-  assign tl_uart_o = tl_s1n_8_ds_h2d[1];
-  assign tl_s1n_8_ds_d2h[1] = tl_uart_i;
+  assign tl_sm1_10_us_h2d[0] = tl_s1n_8_ds_h2d[1];
+  assign tl_s1n_8_ds_d2h[1] = tl_sm1_10_us_d2h[0];
 
-  assign tl_sm1_10_us_h2d[0] = tl_s1n_8_ds_h2d[2];
-  assign tl_s1n_8_ds_d2h[2] = tl_sm1_10_us_d2h[0];
+  assign tl_sm1_11_us_h2d[0] = tl_s1n_8_ds_h2d[2];
+  assign tl_s1n_8_ds_d2h[2] = tl_sm1_11_us_d2h[0];
 
   assign tl_rv_dm_regs_o = tl_s1n_8_ds_h2d[3];
   assign tl_s1n_8_ds_d2h[3] = tl_rv_dm_regs_i;
 
-  assign tl_spi_host_o = tl_s1n_8_ds_h2d[4];
-  assign tl_s1n_8_ds_d2h[4] = tl_spi_host_i;
+  assign tl_sm1_12_us_h2d[0] = tl_s1n_8_ds_h2d[4];
+  assign tl_s1n_8_ds_d2h[4] = tl_sm1_12_us_d2h[0];
 
-  assign tl_sm1_9_us_h2d[1] = tl_s1n_11_ds_h2d[0];
-  assign tl_s1n_11_ds_d2h[0] = tl_sm1_9_us_d2h[1];
+  assign tl_sm1_9_us_h2d[1] = tl_s1n_14_ds_h2d[0];
+  assign tl_s1n_14_ds_d2h[0] = tl_sm1_9_us_d2h[1];
 
-  assign tl_sm1_10_us_h2d[1] = tl_s1n_11_ds_h2d[1];
-  assign tl_s1n_11_ds_d2h[1] = tl_sm1_10_us_d2h[1];
+  assign tl_sm1_11_us_h2d[1] = tl_s1n_14_ds_h2d[1];
+  assign tl_s1n_14_ds_d2h[1] = tl_sm1_11_us_d2h[1];
 
-  assign tl_sm1_9_us_h2d[2] = tl_rv_dm_sba_i;
-  assign tl_rv_dm_sba_o = tl_sm1_9_us_d2h[2];
+  assign tl_sm1_9_us_h2d[2] = tl_s1n_13_ds_h2d[0];
+  assign tl_s1n_13_ds_d2h[0] = tl_sm1_9_us_d2h[2];
+
+  assign tl_sm1_10_us_h2d[1] = tl_s1n_13_ds_h2d[1];
+  assign tl_s1n_13_ds_d2h[1] = tl_sm1_10_us_d2h[1];
+
+  assign tl_sm1_12_us_h2d[1] = tl_s1n_13_ds_h2d[2];
+  assign tl_s1n_13_ds_d2h[2] = tl_sm1_12_us_d2h[1];
 
   assign tl_s1n_8_us_h2d = tl_ibex_lsu_i;
   assign tl_ibex_lsu_o = tl_s1n_8_us_d2h;
@@ -126,11 +163,20 @@ module xbar_main (
   assign tl_sram_o = tl_sm1_9_ds_h2d;
   assign tl_sm1_9_ds_d2h = tl_sram_i;
 
-  assign tl_rv_dm_mem_o = tl_sm1_10_ds_h2d;
-  assign tl_sm1_10_ds_d2h = tl_rv_dm_mem_i;
+  assign tl_uart_o = tl_sm1_10_ds_h2d;
+  assign tl_sm1_10_ds_d2h = tl_uart_i;
 
-  assign tl_s1n_11_us_h2d = tl_ibex_instr_i;
-  assign tl_ibex_instr_o = tl_s1n_11_us_d2h;
+  assign tl_rv_dm_mem_o = tl_sm1_11_ds_h2d;
+  assign tl_sm1_11_ds_d2h = tl_rv_dm_mem_i;
+
+  assign tl_spi_host_o = tl_sm1_12_ds_h2d;
+  assign tl_sm1_12_ds_d2h = tl_spi_host_i;
+
+  assign tl_s1n_13_us_h2d = tl_rv_dm_sba_i;
+  assign tl_rv_dm_sba_o = tl_s1n_13_us_d2h;
+
+  assign tl_s1n_14_us_h2d = tl_ibex_instr_i;
+  assign tl_ibex_instr_o = tl_s1n_14_us_d2h;
 
   always_comb begin
     // default steering to generate error response if address is not within the range
@@ -159,14 +205,31 @@ end
 
   always_comb begin
     // default steering to generate error response if address is not within the range
-    dev_sel_s1n_11 = 2'd2;
-    if ((tl_s1n_11_us_h2d.a_address &
+    dev_sel_s1n_13 = 2'd3;
+    if ((tl_s1n_13_us_h2d.a_address &
          ~(ADDR_MASK_SRAM)) == ADDR_SPACE_SRAM) begin
-      dev_sel_s1n_11 = 2'd0;
+      dev_sel_s1n_13 = 2'd0;
 
-    end else if ((tl_s1n_11_us_h2d.a_address &
+    end else if ((tl_s1n_13_us_h2d.a_address &
+                  ~(ADDR_MASK_UART)) == ADDR_SPACE_UART) begin
+      dev_sel_s1n_13 = 2'd1;
+
+    end else if ((tl_s1n_13_us_h2d.a_address &
+                  ~(ADDR_MASK_SPI_HOST)) == ADDR_SPACE_SPI_HOST) begin
+      dev_sel_s1n_13 = 2'd2;
+end
+  end
+
+  always_comb begin
+    // default steering to generate error response if address is not within the range
+    dev_sel_s1n_14 = 2'd2;
+    if ((tl_s1n_14_us_h2d.a_address &
+         ~(ADDR_MASK_SRAM)) == ADDR_SPACE_SRAM) begin
+      dev_sel_s1n_14 = 2'd0;
+
+    end else if ((tl_s1n_14_us_h2d.a_address &
                   ~(ADDR_MASK_RV_DM_MEM)) == ADDR_SPACE_RV_DM_MEM) begin
-      dev_sel_s1n_11 = 2'd1;
+      dev_sel_s1n_14 = 2'd1;
 end
   end
 
@@ -215,20 +278,63 @@ end
     .tl_d_o       (tl_sm1_10_ds_h2d),
     .tl_d_i       (tl_sm1_10_ds_d2h)
   );
+  tlul_socket_m1 #(
+    .HReqDepth (8'h0),
+    .HRspDepth (8'h0),
+    .DReqDepth (4'h0),
+    .DRspDepth (4'h0),
+    .M         (2)
+  ) u_sm1_11 (
+    .clk_i        (clk_i),
+    .rst_ni       (rst_ni),
+    .tl_h_i       (tl_sm1_11_us_h2d),
+    .tl_h_o       (tl_sm1_11_us_d2h),
+    .tl_d_o       (tl_sm1_11_ds_h2d),
+    .tl_d_i       (tl_sm1_11_ds_d2h)
+  );
+  tlul_socket_m1 #(
+    .HReqDepth (8'h0),
+    .HRspDepth (8'h0),
+    .DReqDepth (4'h0),
+    .DRspDepth (4'h0),
+    .M         (2)
+  ) u_sm1_12 (
+    .clk_i        (clk_i),
+    .rst_ni       (rst_ni),
+    .tl_h_i       (tl_sm1_12_us_h2d),
+    .tl_h_o       (tl_sm1_12_us_d2h),
+    .tl_d_o       (tl_sm1_12_ds_h2d),
+    .tl_d_i       (tl_sm1_12_ds_d2h)
+  );
+  tlul_socket_1n #(
+    .HReqDepth (4'h0),
+    .HRspDepth (4'h0),
+    .DReqDepth (12'h0),
+    .DRspDepth (12'h0),
+    .N         (3)
+  ) u_s1n_13 (
+    .clk_i        (clk_i),
+    .rst_ni       (rst_ni),
+    .tl_h_i       (tl_s1n_13_us_h2d),
+    .tl_h_o       (tl_s1n_13_us_d2h),
+    .tl_d_o       (tl_s1n_13_ds_h2d),
+    .tl_d_i       (tl_s1n_13_ds_d2h),
+    .dev_select_i (dev_sel_s1n_13)
+  );
   tlul_socket_1n #(
     .HReqDepth (4'h0),
     .HRspDepth (4'h0),
     .DReqDepth (8'h0),
     .DRspDepth (8'h0),
     .N         (2)
-  ) u_s1n_11 (
+  ) u_s1n_14 (
     .clk_i        (clk_i),
     .rst_ni       (rst_ni),
-    .tl_h_i       (tl_s1n_11_us_h2d),
-    .tl_h_o       (tl_s1n_11_us_d2h),
-    .tl_d_o       (tl_s1n_11_ds_h2d),
-    .tl_d_i       (tl_s1n_11_ds_d2h),
-    .dev_select_i (dev_sel_s1n_11)
+    .tl_h_i       (tl_s1n_14_us_h2d),
+    .tl_h_o       (tl_s1n_14_us_d2h),
+    .tl_d_o       (tl_s1n_14_ds_h2d),
+    .tl_d_i       (tl_s1n_14_ds_d2h),
+    .dev_select_i (dev_sel_s1n_14)
   );
 
 endmodule

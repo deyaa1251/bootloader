@@ -43,3 +43,5 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - SPI Host: spi.md
+  - Debug Module: rv_dm.md

@@ -105,7 +105,7 @@
       //end
     ],
     ibex_instr: ["sram", "rv_dm_mem"],
-    rv_dm_sba: ["sram"]
+    rv_dm_sba: ["sram", "uart", "spi_host"] //added uart and spi to be able to access the registers for debugging
   },
 }
 

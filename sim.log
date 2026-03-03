@@ -1,0 +1,17 @@
+Simulation of your SoC
+======================
+
+Tracing can be toggled by sending SIGUSR1 to this process:
+$ kill -USR1 472151
+
+UART: Created /dev/pts/4 for uart0. Connect to it with any terminal program, e.g.
+$ screen /dev/pts/4
+UART: Additionally writing all UART output to 'uart0.log'.
+
+JTAG: Virtual JTAG interface jtag0 is listening on port 44853. Use
+OpenOCD and the following configuration to connect:
+  adapter driver remote_bitbang
+  remote_bitbang host localhost
+  remote_bitbang port 44853
+
+Simulation running, end by pressing CTRL-c.

@@ -14,6 +14,7 @@ module top_verilator (input logic clk_i, rst_ni);
   logic tdi;
   logic tms;
   logic tdo;
+  logic ndmreset_req;
   // End of the addition
 
   // Our SoC
@@ -21,6 +22,7 @@ module top_verilator (input logic clk_i, rst_ni);
   ) u_soc_mod (
     .clk_i,
     .rst_ni,
+    .rst_sys_ni(rst_ni_combined), // Debugging rst option added
 
     .uart_rx_i (uart_rx),
     .uart_tx_o (uart_tx),
@@ -37,7 +39,8 @@ module top_verilator (input logic clk_i, rst_ni);
     .tck_i(tck),
     .tms_i(tms),
     .tdi_i(tdi),
-    .tdo_o(tdo)
+    .tdo_o(tdo),
+    .ndmreset_req_o(ndmreset_req)
 
   );
 
@@ -47,7 +50,7 @@ module top_verilator (input logic clk_i, rst_ni);
     .FREQ ( 50_000_000 )
   ) u_uartdpi (
     .clk_i,
-    .rst_ni,
+    .rst_ni(rst_ni_combined),
     .active(1'b1       ),
     .tx_o  (uart_rx),
     .rx_i  (uart_tx)
@@ -79,7 +82,8 @@ module top_verilator (input logic clk_i, rst_ni);
   wire spi_io3 = spi_sd_en_o[3] ? spi_sd_o[3] : 1'bz;
   // Feed all IO lines back to spi_host input
   assign spi_sd_i = {spi_io3, spi_io2, spi_io1, spi_io0};
-
+  // Debug system reset
+  wire rst_ni_combined = rst_ni & ~ndmreset_req;
   // PicoRV32 SPI flash behavioral model — plain Verilog, Verilator compatible.
   // Flash contents loaded from firmware.hex via $readmemh (or +firmware=<path> plusarg).
   spiflash u_spiflash (
