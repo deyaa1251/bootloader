@@ -29,6 +29,7 @@
         //end 
         //Added by Deyaa Al-Khati, 4th of march 2026
         {from: "hw/ip/rv_timer", to: "ip/rv_timer"},
+        {from: "hw/top_earlgrey/ip_autogen/rv_plic", to: "ip/rv_plic"},
         //end
         {from: "hw/ip/prim_generic", to: "ip/prim_generic"},
 
