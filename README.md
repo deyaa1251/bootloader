@@ -675,6 +675,7 @@ See vendor IP documentation for full register definitions:
 ### Implementation Guides
 - ***Run Documentation***
 ```
+pip install -r python-requirements.txt
 mkdocs serve
 ```
 
