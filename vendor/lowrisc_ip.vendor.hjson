@@ -22,12 +22,15 @@
         {from: "hw/ip/uart",         to: "ip/uart", patch_dir: "uart"},
         {from: "hw/ip/prim",         to: "ip/prim", patch_dir: "prim"},
         //Added by Deyaa Al-Khati, 17th of feb 2026
-        {from: "hw/ip/lc_ctrl",      to: "ip/lc_ctrl"}
-        {from: "hw/ip/spi_host",     to: "ip/spi_host", patch_dir: "spi_host"}
-        {from: "hw/ip/spi_device",   to: "ip/spi_device", patch_dir: "spi_device"}
-        {from: "hw/ip/rv_dm",         to: "ip/rv_dm", patch_dir: "rv_dm"}
+        {from: "hw/ip/lc_ctrl",      to: "ip/lc_ctrl"},
+        {from: "hw/ip/spi_host",     to: "ip/spi_host", patch_dir: "spi_host"},
+        {from: "hw/ip/spi_device",   to: "ip/spi_device", patch_dir: "spi_device"},
+        {from: "hw/ip/rv_dm",         to: "ip/rv_dm", patch_dir: "rv_dm"},
+        //end 
+        //Added by Deyaa Al-Khati, 4th of march 2026
+        {from: "hw/ip/rv_timer", to: "ip/rv_timer"},
         //end
-        {from: "hw/ip/prim_generic", to: "ip/prim_generic"}
+        {from: "hw/ip/prim_generic", to: "ip/prim_generic"},
 
         {from: "hw/top_earlgrey/top_pkg.core",   to: "ip/top_pkg/top_pkg.core"},
         {from: "hw/top_earlgrey/rtl/top_pkg.sv", to: "ip/top_pkg/rtl/top_pkg.sv"},
