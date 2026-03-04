@@ -2,7 +2,7 @@ Simulation of your SoC
 ======================
 
 Tracing can be toggled by sending SIGUSR1 to this process:
-$ kill -USR1 472151
+$ kill -USR1 1052808
 
 UART: Created /dev/pts/4 for uart0. Connect to it with any terminal program, e.g.
 $ screen /dev/pts/4

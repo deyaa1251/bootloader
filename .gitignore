@@ -23,5 +23,6 @@ simulate_flash.o
 hello_world.map
 *.o
 *.elf
-
+*.log
+*.bin
 me/

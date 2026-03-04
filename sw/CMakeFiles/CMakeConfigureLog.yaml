@@ -1,0 +1,1976 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/home/omen/firmware/.venv/bin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/.local/bin/"
+      - "/home/omen/Discord/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/bin/"
+    searched_directories:
+      - "/home/omen/firmware/.venv/bin/uname"
+      - "/home/omen/verilator/bin/uname"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/uname"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/uname"
+      - "/home/omen/miniconda3/bin/uname"
+      - "/home/omen/miniconda3/condabin/uname"
+      - "/home/omen/.local/bin/uname"
+      - "/home/omen/Discord/uname"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/uname"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/uname"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/uname"
+      - "/home/omen/.local/share/omarchy/bin/uname"
+      - "/usr/local/sbin/uname"
+      - "/usr/local/bin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/firmware/.venv/bin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.local/bin"
+        - "/home/omen/Discord"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/bin"
+        - "/home/omen/Discord"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/share/../bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+...
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:207 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The target system is: Linux -  - riscv32
+      The host system is: Linux - 6.18.7-arch1-1 - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeUnixFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gmake"
+      - "make"
+      - "smake"
+    candidate_directories:
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    searched_directories:
+      - "/home/omen/miniconda3/bin/gmake"
+      - "/home/omen/miniconda3/condabin/gmake"
+      - "/home/omen/verilator/bin/gmake"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/gmake"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/gmake"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/gmake"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/gmake"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/gmake"
+      - "/home/omen/.local/share/omarchy/bin/gmake"
+      - "/home/omen/.local/bin/gmake"
+      - "/usr/local/sbin/gmake"
+      - "/usr/local/bin/gmake"
+      - "/usr/bin/gmake"
+      - "/usr/lib/jvm/default/bin/gmake"
+      - "/usr/bin/site_perl/gmake"
+      - "/usr/bin/vendor_perl/gmake"
+      - "/usr/bin/core_perl/gmake"
+      - "/home/omen/Discord/gmake"
+      - "/home/omen/miniconda3/bin/make"
+      - "/home/omen/miniconda3/condabin/make"
+      - "/home/omen/verilator/bin/make"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/make"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/make"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/make"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/make"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/make"
+      - "/home/omen/.local/share/omarchy/bin/make"
+      - "/home/omen/.local/bin/make"
+      - "/usr/local/sbin/make"
+      - "/usr/local/bin/make"
+    found: "/usr/bin/make"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/usr/share/cmake/Modules/"
+    found: "/usr/share/cmake/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /usr/bin/riscv32-unknown-elf-gcc 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is GNU, found in:
+        /home/omen/firmware/sw/CMakeFiles/4.2.3/CompilerIdC/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-ar"
+      - "ar"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    found: "/usr/bin/riscv32-unknown-elf-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-ranlib"
+      - "ranlib"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    found: "/usr/bin/riscv32-unknown-elf-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-strip"
+      - "strip"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    found: "/usr/bin/riscv32-unknown-elf-strip"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-ld"
+      - "ld"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    found: "/usr/bin/riscv32-unknown-elf-ld"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-nm"
+      - "nm"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    found: "/usr/bin/riscv32-unknown-elf-nm"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-objdump"
+      - "objdump"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    found: "/usr/bin/riscv32-unknown-elf-objdump"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-objcopy"
+      - "objcopy"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    found: "/usr/bin/riscv32-unknown-elf-objcopy"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-readelf"
+      - "readelf"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    found: "/usr/bin/riscv32-unknown-elf-readelf"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-dlltool"
+      - "dlltool"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    searched_directories:
+      - "/usr/bin/riscv32-unknown-elf-dlltool"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-dlltool"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-dlltool"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-dlltool"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-dlltool"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-dlltool"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-dlltool"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-dlltool"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-dlltool"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-dlltool"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-dlltool"
+      - "/usr/local/sbin/riscv32-unknown-elf-dlltool"
+      - "/usr/local/bin/riscv32-unknown-elf-dlltool"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-dlltool"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-dlltool"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-dlltool"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-dlltool"
+      - "/home/omen/Discord/riscv32-unknown-elf-dlltool"
+      - "/usr/bin/dlltool"
+      - "/home/omen/miniconda3/bin/dlltool"
+      - "/home/omen/miniconda3/condabin/dlltool"
+      - "/home/omen/verilator/bin/dlltool"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/dlltool"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/dlltool"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/dlltool"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/dlltool"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/dlltool"
+      - "/home/omen/.local/share/omarchy/bin/dlltool"
+      - "/home/omen/.local/bin/dlltool"
+      - "/usr/local/sbin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/usr/lib/jvm/default/bin/dlltool"
+      - "/usr/bin/site_perl/dlltool"
+      - "/usr/bin/vendor_perl/dlltool"
+      - "/usr/bin/core_perl/dlltool"
+      - "/home/omen/Discord/dlltool"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-addr2line"
+      - "addr2line"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    found: "/usr/bin/riscv32-unknown-elf-addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-tapi"
+      - "tapi"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    searched_directories:
+      - "/usr/bin/riscv32-unknown-elf-tapi"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-tapi"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-tapi"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-tapi"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-tapi"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-tapi"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-tapi"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-tapi"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-tapi"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-tapi"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-tapi"
+      - "/usr/local/sbin/riscv32-unknown-elf-tapi"
+      - "/usr/local/bin/riscv32-unknown-elf-tapi"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-tapi"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-tapi"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-tapi"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-tapi"
+      - "/home/omen/Discord/riscv32-unknown-elf-tapi"
+      - "/usr/bin/tapi"
+      - "/home/omen/miniconda3/bin/tapi"
+      - "/home/omen/miniconda3/condabin/tapi"
+      - "/home/omen/verilator/bin/tapi"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/tapi"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/tapi"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/tapi"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/tapi"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/tapi"
+      - "/home/omen/.local/share/omarchy/bin/tapi"
+      - "/home/omen/.local/bin/tapi"
+      - "/usr/local/sbin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/usr/lib/jvm/default/bin/tapi"
+      - "/usr/bin/site_perl/tapi"
+      - "/usr/bin/vendor_perl/tapi"
+      - "/usr/bin/core_perl/tapi"
+      - "/home/omen/Discord/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-gcc-ar-15.2"
+      - "riscv32-unknown-elf-gcc-ar-15"
+      - "riscv32-unknown-elf-gcc-ar15"
+      - "riscv32-unknown-elf-gcc-ar"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    searched_directories:
+      - "/usr/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ar15"
+    found: "/usr/bin/riscv32-unknown-elf-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCCompiler.cmake:201 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_C_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "riscv32-unknown-elf-gcc-ranlib-15"
+      - "riscv32-unknown-elf-gcc-ranlib15"
+      - "riscv32-unknown-elf-gcc-ranlib"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    searched_directories:
+      - "/usr/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ranlib15"
+    found: "/usr/bin/riscv32-unknown-elf-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/usr/share/cmake/Modules/"
+    found: "/usr/share/cmake/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /usr/bin/riscv32-unknown-elf-g++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is GNU, found in:
+        /home/omen/firmware/sw/CMakeFiles/4.2.3/CompilerIdCXX/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-gcc-ar-15.2"
+      - "riscv32-unknown-elf-gcc-ar-15"
+      - "riscv32-unknown-elf-gcc-ar15"
+      - "riscv32-unknown-elf-gcc-ar"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    searched_directories:
+      - "/usr/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ar-15.2"
+      - "/usr/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ar-15"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ar-15"
+      - "/usr/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ar15"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ar15"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ar15"
+    found: "/usr/bin/riscv32-unknown-elf-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "riscv32-unknown-elf-gcc-ranlib-15"
+      - "riscv32-unknown-elf-gcc-ranlib15"
+      - "riscv32-unknown-elf-gcc-ranlib"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/home/omen/miniconda3/bin/"
+      - "/home/omen/miniconda3/condabin/"
+      - "/home/omen/verilator/bin/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/"
+      - "/home/omen/.local/share/omarchy/bin/"
+      - "/home/omen/.local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/omen/Discord/"
+    searched_directories:
+      - "/usr/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ranlib-15.2"
+      - "/usr/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ranlib-15"
+      - "/usr/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/miniconda3/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/miniconda3/condabin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/verilator/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.local/share/mise/installs/node/25.1.0/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.local/share/mise/installs/python/3.14.0/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.local/share/omarchy/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/.local/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/local/sbin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/local/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/lib/jvm/default/bin/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/bin/site_perl/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/bin/vendor_perl/riscv32-unknown-elf-gcc-ranlib15"
+      - "/usr/bin/core_perl/riscv32-unknown-elf-gcc-ranlib15"
+      - "/home/omen/Discord/riscv32-unknown-elf-gcc-ranlib15"
+    found: "/usr/bin/riscv32-unknown-elf-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/omen/miniconda3/bin"
+        - "/home/omen/miniconda3/condabin"
+        - "/home/omen/verilator/bin"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/home/omen/.config/Code/User/globalStorage/github.copilot-chat/copilotCli"
+        - "/home/omen/.vscode/extensions/ms-python.debugpy-2025.18.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/omen/.local/share/mise/installs/node/25.1.0/bin"
+        - "/home/omen/.local/share/mise/installs/python/3.14.0/bin"
+        - "/home/omen/.local/share/omarchy/bin"
+        - "/home/omen/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/omen/Discord"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "/usr/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-S8z4ZA"
+      binary: "/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-S8z4ZA"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-S8z4ZA'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_7f081/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_7f081.dir/build.make CMakeFiles/cmTC_7f081.dir/build
+        make[1]: Entering directory '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-S8z4ZA'
+        Building C object CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o
+        /usr/bin/riscv32-unknown-elf-gcc   -v -o CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/riscv32-unknown-elf-gcc
+        Target: riscv32-unknown-elf
+        Configured with: /home/runner/work/riscv-gnu-toolchain/riscv-gnu-toolchain/gcc/configure --target=riscv32-unknown-elf --prefix=/mnt/riscv --disable-shared --disable-threads --enable-languages=c,c++ --with-pkgversion=g5115c7e44 --with-system-zlib --enable-tls --with-newlib --with-sysroot=/mnt/riscv/riscv32-unknown-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=.././gcc --disable-multilib --with-abi=ilp32d --with-arch=rv32gc --with-isa-spec=20191213 'CFLAGS_FOR_TARGET=-Os    -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.0 (g5115c7e44) 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_7f081.dir/'
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/cc1 -quiet -v -imultilib . -iprefix /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/ -isysroot /opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_7f081.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc -mabi=ilp32d -misa-spec=20191213 -march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf -version -o /tmp/ccX0j9G4.s
+        GNU C23 (g5115c7e44) version 15.2.0 (riscv32-unknown-elf)
+        	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version none
+        warning: MPFR header version 4.2.1 differs from library version 4.2.2.
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/include"
+        ignoring nonexistent directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/usr/local/include"
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed"
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include"
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include
+        End of search list.
+        Compiler executable checksum: 1503f8552cb968ac483c36a911c7ab6f
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_7f081.dir/'
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/as -v --traditional-format -march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc -march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf -mabi=ilp32d -misa-spec=20191213 -o CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o /tmp/ccX0j9G4.s
+        GNU assembler version 2.45 (riscv32-unknown-elf) using BFD version (GNU Binutils) 2.45
+        COMPILER_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/
+        LIBRARY_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_7f081
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7f081.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/riscv32-unknown-elf-gcc
+        COLLECT_LTO_WRAPPER=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper
+        Target: riscv32-unknown-elf
+        Configured with: /home/runner/work/riscv-gnu-toolchain/riscv-gnu-toolchain/gcc/configure --target=riscv32-unknown-elf --prefix=/mnt/riscv --disable-shared --disable-threads --enable-languages=c,c++ --with-pkgversion=g5115c7e44 --with-system-zlib --enable-tls --with-newlib --with-sysroot=/mnt/riscv/riscv32-unknown-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=.././gcc --disable-multilib --with-abi=ilp32d --with-arch=rv32gc --with-isa-spec=20191213 'CFLAGS_FOR_TARGET=-Os    -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.0 (g5115c7e44) 
+        COMPILER_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/
+        LIBRARY_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_7f081' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'cmTC_7f081.'
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/collect2 -plugin /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so -plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccj1dBGM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgloss -plugin-opt=-pass-through=-lgcc --sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf -melf32lriscv -X -o cmTC_7f081 /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0 -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib -v CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o -lgcc --start-group -lc -lgloss --end-group -lgcc /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o
+        collect2 version 15.2.0
+        /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/ld -plugin /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so -plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccj1dBGM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgloss -plugin-opt=-pass-through=-lgcc --sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf -melf32lriscv -X -o cmTC_7f081 /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0 -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib -v CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o -lgcc --start-group -lc -lgloss --end-group -lgcc /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o
+        GNU ld (GNU Binutils) 2.45
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_7f081' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'cmTC_7f081.'
+        /usr/bin/riscv32-unknown-elf-gcc  -v -Wl,-v CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o -o cmTC_7f081
+        make[1]: Leaving directory '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-S8z4ZA'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:217 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include]
+          add: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed]
+          add: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include]
+        end of search list found
+        collapse include dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/include]
+        collapse include dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed]
+        collapse include dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include]
+        implicit include dirs: [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/include;/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed;/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
+        ignore line: [Change Dir: '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-S8z4ZA']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_7f081/fast]
+        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_7f081.dir/build.make CMakeFiles/cmTC_7f081.dir/build]
+        ignore line: [make[1]: Entering directory '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-S8z4ZA']
+        ignore line: [Building C object CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/riscv32-unknown-elf-gcc   -v -o CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/riscv32-unknown-elf-gcc]
+        ignore line: [Target: riscv32-unknown-elf]
+        ignore line: [Configured with: /home/runner/work/riscv-gnu-toolchain/riscv-gnu-toolchain/gcc/configure --target=riscv32-unknown-elf --prefix=/mnt/riscv --disable-shared --disable-threads --enable-languages=c c++ --with-pkgversion=g5115c7e44 --with-system-zlib --enable-tls --with-newlib --with-sysroot=/mnt/riscv/riscv32-unknown-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=.././gcc --disable-multilib --with-abi=ilp32d --with-arch=rv32gc --with-isa-spec=20191213 'CFLAGS_FOR_TARGET=-Os    -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.0 (g5115c7e44) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_7f081.dir/']
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/cc1 -quiet -v -imultilib . -iprefix /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/ -isysroot /opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_7f081.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc -mabi=ilp32d -misa-spec=20191213 -march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf -version -o /tmp/ccX0j9G4.s]
+        ignore line: [GNU C23 (g5115c7e44) version 15.2.0 (riscv32-unknown-elf)]
+        ignore line: [	compiled by GNU C version 13.3.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version none]
+        ignore line: [warning: MPFR header version 4.2.1 differs from library version 4.2.2.]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/include"]
+        ignore line: [ignoring nonexistent directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/usr/local/include"]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed"]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include"]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include]
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed]
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: 1503f8552cb968ac483c36a911c7ab6f]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_7f081.dir/']
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/as -v --traditional-format -march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc -march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf -mabi=ilp32d -misa-spec=20191213 -o CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o /tmp/ccX0j9G4.s]
+        ignore line: [GNU assembler version 2.45 (riscv32-unknown-elf) using BFD version (GNU Binutils) 2.45]
+        ignore line: [COMPILER_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/]
+        ignore line: [LIBRARY_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_7f081]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7f081.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/riscv32-unknown-elf-gcc]
+        ignore line: [COLLECT_LTO_WRAPPER=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper]
+        ignore line: [Target: riscv32-unknown-elf]
+        ignore line: [Configured with: /home/runner/work/riscv-gnu-toolchain/riscv-gnu-toolchain/gcc/configure --target=riscv32-unknown-elf --prefix=/mnt/riscv --disable-shared --disable-threads --enable-languages=c c++ --with-pkgversion=g5115c7e44 --with-system-zlib --enable-tls --with-newlib --with-sysroot=/mnt/riscv/riscv32-unknown-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=.././gcc --disable-multilib --with-abi=ilp32d --with-arch=rv32gc --with-isa-spec=20191213 'CFLAGS_FOR_TARGET=-Os    -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.0 (g5115c7e44) ]
+        ignore line: [COMPILER_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/]
+        ignore line: [LIBRARY_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_7f081' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'cmTC_7f081.']
+        link line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/collect2 -plugin /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so -plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccj1dBGM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgloss -plugin-opt=-pass-through=-lgcc --sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf -melf32lriscv -X -o cmTC_7f081 /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0 -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib -v CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o -lgcc --start-group -lc -lgloss --end-group -lgcc /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccj1dBGM.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgloss] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [--sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf] ==> ignore
+          arg [-melf32lriscv] ==> ignore
+          arg [-X] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_7f081] ==> ignore
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o] ==> obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o]
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o] ==> obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o]
+          arg [-L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0] ==> dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0]
+          arg [-L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc] ==> dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc]
+          arg [-L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib] ==> dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib]
+          arg [-L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib] ==> dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [--start-group] ==> ignore
+          arg [-lc] ==> lib [c]
+          arg [-lgloss] ==> lib [gloss]
+          arg [--end-group] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o] ==> obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+        ignore line: [collect2 version 15.2.0]
+        ignore line: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/ld -plugin /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so -plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccj1dBGM.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgloss -plugin-opt=-pass-through=-lgcc --sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf -melf32lriscv -X -o cmTC_7f081 /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0 -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib -v CMakeFiles/cmTC_7f081.dir/CMakeCCompilerABI.c.o -lgcc --start-group -lc -lgloss --end-group -lgcc /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+        linker tool for 'C': /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/ld
+        collapse obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib/crt0.o]
+        collapse obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o]
+        collapse obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+        collapse library dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0]
+        collapse library dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc]
+        collapse library dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib]
+        collapse library dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib]
+        implicit libs: [gcc;c;gloss;gcc]
+        implicit objs: [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib/crt0.o;/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o;/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+        implicit dirs: [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0;/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc;/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "/usr/share/cmake/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the C compiler's linker: "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/ld" "-v"
+      GNU ld (GNU Binutils) 2.45
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-xszEt8"
+      binary: "/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-xszEt8"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-xszEt8'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_bfce0/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_bfce0.dir/build.make CMakeFiles/cmTC_bfce0.dir/build
+        make[1]: Entering directory '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-xszEt8'
+        Building CXX object CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/riscv32-unknown-elf-g++   -v -o CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/riscv32-unknown-elf-g++
+        Target: riscv32-unknown-elf
+        Configured with: /home/runner/work/riscv-gnu-toolchain/riscv-gnu-toolchain/gcc/configure --target=riscv32-unknown-elf --prefix=/mnt/riscv --disable-shared --disable-threads --enable-languages=c,c++ --with-pkgversion=g5115c7e44 --with-system-zlib --enable-tls --with-newlib --with-sysroot=/mnt/riscv/riscv32-unknown-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=.././gcc --disable-multilib --with-abi=ilp32d --with-arch=rv32gc --with-isa-spec=20191213 'CFLAGS_FOR_TARGET=-Os    -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.0 (g5115c7e44) 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_bfce0.dir/'
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/cc1plus -quiet -v -imultilib . -iprefix /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/ -isysroot /opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_bfce0.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc -mabi=ilp32d -misa-spec=20191213 -march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf -version -o /tmp/ccfhjYG8.s
+        GNU C++17 (g5115c7e44) version 15.2.0 (riscv32-unknown-elf)
+        	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version none
+        warning: MPFR header version 4.2.1 differs from library version 4.2.2.
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0"
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/riscv32-unknown-elf/."
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/backward"
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/include"
+        ignoring nonexistent directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/usr/local/include"
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed"
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include"
+        ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/riscv32-unknown-elf/.
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/backward
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include
+        End of search list.
+        Compiler executable checksum: 300507441aa9f34cc8567f2f3f813d27
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_bfce0.dir/'
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/as -v --traditional-format -march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc -march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf -mabi=ilp32d -misa-spec=20191213 -o CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccfhjYG8.s
+        GNU assembler version 2.45 (riscv32-unknown-elf) using BFD version (GNU Binutils) 2.45
+        COMPILER_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/
+        LIBRARY_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_bfce0
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_bfce0.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/riscv32-unknown-elf-g++
+        COLLECT_LTO_WRAPPER=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper
+        Target: riscv32-unknown-elf
+        Configured with: /home/runner/work/riscv-gnu-toolchain/riscv-gnu-toolchain/gcc/configure --target=riscv32-unknown-elf --prefix=/mnt/riscv --disable-shared --disable-threads --enable-languages=c,c++ --with-pkgversion=g5115c7e44 --with-system-zlib --enable-tls --with-newlib --with-sysroot=/mnt/riscv/riscv32-unknown-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=.././gcc --disable-multilib --with-abi=ilp32d --with-arch=rv32gc --with-isa-spec=20191213 'CFLAGS_FOR_TARGET=-Os    -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow'
+        Thread model: single
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 15.2.0 (g5115c7e44) 
+        COMPILER_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/
+        LIBRARY_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_bfce0' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'cmTC_bfce0.'
+         /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/collect2 -plugin /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so -plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccx3ApYo.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgloss -plugin-opt=-pass-through=-lgcc --sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf -melf32lriscv -X -o cmTC_bfce0 /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0 -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib -v CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc --start-group -lc -lgloss --end-group -lgcc /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o
+        collect2 version 15.2.0
+        /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/ld -plugin /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so -plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccx3ApYo.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgloss -plugin-opt=-pass-through=-lgcc --sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf -melf32lriscv -X -o cmTC_bfce0 /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0 -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib -v CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc --start-group -lc -lgloss --end-group -lgcc /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o
+        GNU ld (GNU Binutils) 2.45
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_bfce0' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'cmTC_bfce0.'
+        /usr/bin/riscv32-unknown-elf-g++  -v -Wl,-v CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_bfce0
+        make[1]: Leaving directory '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-xszEt8'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:217 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0]
+          add: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/riscv32-unknown-elf/.]
+          add: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/backward]
+          add: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include]
+          add: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed]
+          add: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include]
+        end of search list found
+        collapse include dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include/c++/15.2.0]
+        collapse include dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/riscv32-unknown-elf/.] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include/c++/15.2.0/riscv32-unknown-elf]
+        collapse include dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/backward] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include/c++/15.2.0/backward]
+        collapse include dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/include]
+        collapse include dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed]
+        collapse include dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include]
+        implicit include dirs: [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include/c++/15.2.0;/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include/c++/15.2.0/riscv32-unknown-elf;/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include/c++/15.2.0/backward;/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/include;/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed;/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
+        ignore line: [Change Dir: '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-xszEt8']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_bfce0/fast]
+        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_bfce0.dir/build.make CMakeFiles/cmTC_bfce0.dir/build]
+        ignore line: [make[1]: Entering directory '/home/omen/firmware/sw/CMakeFiles/CMakeScratch/TryCompile-xszEt8']
+        ignore line: [Building CXX object CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/riscv32-unknown-elf-g++   -v -o CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/riscv32-unknown-elf-g++]
+        ignore line: [Target: riscv32-unknown-elf]
+        ignore line: [Configured with: /home/runner/work/riscv-gnu-toolchain/riscv-gnu-toolchain/gcc/configure --target=riscv32-unknown-elf --prefix=/mnt/riscv --disable-shared --disable-threads --enable-languages=c c++ --with-pkgversion=g5115c7e44 --with-system-zlib --enable-tls --with-newlib --with-sysroot=/mnt/riscv/riscv32-unknown-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=.././gcc --disable-multilib --with-abi=ilp32d --with-arch=rv32gc --with-isa-spec=20191213 'CFLAGS_FOR_TARGET=-Os    -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.0 (g5115c7e44) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_bfce0.dir/']
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/cc1plus -quiet -v -imultilib . -iprefix /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/ -isysroot /opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_bfce0.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc -mabi=ilp32d -misa-spec=20191213 -march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf -version -o /tmp/ccfhjYG8.s]
+        ignore line: [GNU C++17 (g5115c7e44) version 15.2.0 (riscv32-unknown-elf)]
+        ignore line: [	compiled by GNU C version 13.3.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version none]
+        ignore line: [warning: MPFR header version 4.2.1 differs from library version 4.2.2.]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0"]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/riscv32-unknown-elf/."]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/backward"]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/include"]
+        ignore line: [ignoring nonexistent directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/usr/local/include"]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed"]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/../../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include"]
+        ignore line: [ignoring duplicate directory "/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0]
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/riscv32-unknown-elf/.]
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include/c++/15.2.0/backward]
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include]
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/include-fixed]
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: 300507441aa9f34cc8567f2f3f813d27]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_bfce0.dir/']
+        ignore line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/as -v --traditional-format -march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc -march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf -mabi=ilp32d -misa-spec=20191213 -o CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccfhjYG8.s]
+        ignore line: [GNU assembler version 2.45 (riscv32-unknown-elf) using BFD version (GNU Binutils) 2.45]
+        ignore line: [COMPILER_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/]
+        ignore line: [LIBRARY_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_bfce0]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_bfce0.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/riscv32-unknown-elf-g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper]
+        ignore line: [Target: riscv32-unknown-elf]
+        ignore line: [Configured with: /home/runner/work/riscv-gnu-toolchain/riscv-gnu-toolchain/gcc/configure --target=riscv32-unknown-elf --prefix=/mnt/riscv --disable-shared --disable-threads --enable-languages=c c++ --with-pkgversion=g5115c7e44 --with-system-zlib --enable-tls --with-newlib --with-sysroot=/mnt/riscv/riscv32-unknown-elf --with-native-system-header-dir=/include --disable-libmudflap --disable-libssp --disable-libquadmath --disable-libgomp --disable-nls --disable-tm-clone-registry --src=.././gcc --disable-multilib --with-abi=ilp32d --with-arch=rv32gc --with-isa-spec=20191213 'CFLAGS_FOR_TARGET=-Os    -mcmodel=medlow' 'CXXFLAGS_FOR_TARGET=-Os    -mcmodel=medlow']
+        ignore line: [Thread model: single]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 15.2.0 (g5115c7e44) ]
+        ignore line: [COMPILER_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/]
+        ignore line: [LIBRARY_PATH=/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/:/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_bfce0' '-march=rv32imafdc_zicsr_zifencei_zaamo_zalrsc' '-mabi=ilp32d' '-misa-spec=20191213' '-march=rv32imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zcf' '-dumpdir' 'cmTC_bfce0.']
+        link line: [ /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/collect2 -plugin /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so -plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccx3ApYo.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgloss -plugin-opt=-pass-through=-lgcc --sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf -melf32lriscv -X -o cmTC_bfce0 /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0 -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib -v CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc --start-group -lc -lgloss --end-group -lgcc /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccx3ApYo.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgloss] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [--sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf] ==> ignore
+          arg [-melf32lriscv] ==> ignore
+          arg [-X] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_bfce0] ==> ignore
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o] ==> obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o]
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o] ==> obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o]
+          arg [-L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0] ==> dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0]
+          arg [-L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc] ==> dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc]
+          arg [-L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib] ==> dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib]
+          arg [-L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib] ==> dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lm] ==> lib [m]
+          arg [-lgcc] ==> lib [gcc]
+          arg [--start-group] ==> ignore
+          arg [-lc] ==> lib [c]
+          arg [-lgloss] ==> lib [gloss]
+          arg [--end-group] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o] ==> obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+        ignore line: [collect2 version 15.2.0]
+        ignore line: [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/ld -plugin /opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/liblto_plugin.so -plugin-opt=/opt/riscv32-gnu-toolchain-elf-bin/bin/../libexec/gcc/riscv32-unknown-elf/15.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccx3ApYo.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgloss -plugin-opt=-pass-through=-lgcc --sysroot=/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf -melf32lriscv -X -o cmTC_bfce0 /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0 -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib -L/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib -v CMakeFiles/cmTC_bfce0.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc --start-group -lc -lgloss --end-group -lgcc /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+        linker tool for 'CXX': /opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/ld
+        collapse obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib/crt0.o] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib/crt0.o]
+        collapse obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o]
+        collapse obj [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+        collapse library dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0]
+        collapse library dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc] ==> [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc]
+        collapse library dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/lib] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib]
+        collapse library dir [/opt/riscv32-gnu-toolchain-elf-bin/bin/../riscv32-unknown-elf/lib] ==> [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib]
+        implicit libs: [stdc++;m;gcc;c;gloss;gcc]
+        implicit objs: [/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib/crt0.o;/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/crtbegin.o;/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0/crtend.o]
+        implicit dirs: [/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc/riscv32-unknown-elf/15.2.0;/opt/riscv32-gnu-toolchain-elf-bin/lib/gcc;/opt/riscv32-gnu-toolchain-elf-bin/riscv32-unknown-elf/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the CXX compiler's linker: "/opt/riscv32-gnu-toolchain-elf-bin/bin/../lib/gcc/riscv32-unknown-elf/15.2.0/../../../../riscv32-unknown-elf/bin/ld" "-v"
+      GNU ld (GNU Binutils) 2.45
+...

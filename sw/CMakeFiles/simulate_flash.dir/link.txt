@@ -1,0 +1,1 @@
+/usr/bin/riscv32-unknown-elf-gcc -Wl,--dependency-file=CMakeFiles/simulate_flash.dir/link.d CMakeFiles/simulate_flash.dir/simulate_flash.c.o -o simulate_flash

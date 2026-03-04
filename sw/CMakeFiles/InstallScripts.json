@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/omen/firmware/sw/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
