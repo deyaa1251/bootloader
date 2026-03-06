@@ -461,7 +461,7 @@ Firmware is written in C with a minimal runtime (no OS, bare-metal). The build p
 | [`sw/link.ld`](sw/link.ld) | Linker script: defines memory layout and section placement |
 | [`sw/spi_test.c`](sw/spi_test.c) | SPI controller test (basic read/write) |
 | [`sw/simulate_flash.c`](sw/simulate_flash.c) | Flash simulation test (power-up sequence) |
-| [`sw/build.sh`](sw/build.sh) | Build script: compile → link → objcopy → elf2vmem |
+| [`sw/CMakeLists.txt`](sw/CMakeLists.txt) | CMake File: compile → link → objcopy → elf2vmem |
 
 ### Memory Map (Linker Perspective)
 
@@ -533,6 +533,7 @@ uint32_t status = DEV_READ(SPI_HOST_BASE + SPI_HOST_STATUS);
 - Verilator 4.2+ (simulation engine)
 - Python 3.7+ with `hjson`, `mako`, `pyyaml`
 - RISC-V GCC toolchain
+- CMake
 
 **Python Packages:**
 ```bash
@@ -553,10 +554,10 @@ pip3 install fusesoc
    ```
 
 2. **Build Firmware**:
-   ```bash
+   ```CMake
    cd sw/
-   ./build.sh simulate_flash.c
-   cd ..
+   cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug 
+   cmake --build build
    ```
 
 3. **Build Simulation**:
@@ -588,7 +589,7 @@ pip3 install fusesoc
 
 ```bash
 $ ./build/marno_soc_main_0/sim-verilator/Vtop_verilator \
-    --meminit=ram,sw/hello_world.vmem --trace-fst
+    --meminit=ram,sw/simulate_spi.vmem --trace-fst
 
 Hello from SPI flash firmware!
 Initializing UART...
