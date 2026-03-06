@@ -1,3 +1,0 @@
-/home/omen/firmware/sw/CMakeFiles/simulate_flash.dir
-/home/omen/firmware/sw/CMakeFiles/edit_cache.dir
-/home/omen/firmware/sw/CMakeFiles/rebuild_cache.dir
