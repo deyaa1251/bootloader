@@ -5,3 +5,4 @@ target_sources(simulate_flash PRIVATE
     simulate_flash.c
     boot.S
 )
+target_link_options(simulate_flash PRIVATE -T${CMAKE_CURRENT_SOURCE_DIR}/link.ld -mcmodel=medany -nostdlib -nostartfiles)     
