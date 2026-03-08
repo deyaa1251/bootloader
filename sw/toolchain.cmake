@@ -12,3 +12,15 @@ endif()
 
 set(CMAKE_C_COMPILER ${RISCV_TOOLCHAIN_PATH}/bin/riscv32-unknown-elf-gcc)
 set(CMAKE_CXX_COMPILER ${RISCV_TOOLCHAIN_PATH}/bin/riscv32-unknown-elf-g++)
+
+# GDB debugger
+find_program(CMAKE_GDB 
+    NAMES riscv32-unknown-elf-gdb gdb
+    HINTS ${RISCV_TOOLCHAIN_PATH}/bin
+    DOC "GDB debugger for RISC-V"
+    CACHE FILEPATH "GDB debugger location"
+)
+
+if(NOT CMAKE_GDB)
+    message(WARNING "GDB not found. Debug target will not be available.")
+endif()

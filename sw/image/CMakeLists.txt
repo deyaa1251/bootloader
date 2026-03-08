@@ -23,7 +23,7 @@ add_custom_command(TARGET ${MY_TARGET_NAME} POST_BUILD
     COMMAND python3 
     ${CMAKE_CURRENT_SOURCE_DIR}/mkflash.py
     $<TARGET_FILE_DIR:${MY_TARGET_NAME}>/${MY_TARGET_NAME}.bin
-    $<TARGET_FILE_DIR:${MY_TARGET_NAME}>/${MY_TARGET_NAME}_firmware.hex
+    $<TARGET_FILE_DIR:${MY_TARGET_NAME}>/firmware.hex
 )
 
 
