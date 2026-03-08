@@ -1,12 +1,13 @@
 set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_PROCESSOR riscv32)
 
+set(RISCV_TOOLCHAIN_PATH "/opt/riscv" CACHE PATH "Path to the RISC-V toolchain")
 # Check environment variable first
-if(DEFINED ENV{RISCV_TOOLCHAIN_PATH})
-    set(RISCV_TOOLCHAIN_PATH "$ENV{RISCV_TOOLCHAIN_PATH}")
-else()
+if(NOT EXISTS "${RISCV_TOOLCHAIN_PATH}/bin/riscv32-unknown-elf-gcc")
+    #bail out
     message(
-    FATAL_ERROR "RISC-V toolchain not found. Please set the environment variable RISCV_TOOLCHAIN_PATH to the path of your RISC-V toolchain."
+    FATAL_ERROR "RISC-V toolchain not found. Please pass the cmake variable RISCV_TOOLCHAIN_PATH  as path of your RISC-V toolchain.\
+     Example: cmake -B build -S sw -DRISCV_TOOLCHAIN_PATH=/path/to/riscv/toolchain"
     )
 endif()
 
