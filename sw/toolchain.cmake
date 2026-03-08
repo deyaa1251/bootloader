@@ -14,14 +14,26 @@ endif()
 set(CMAKE_C_COMPILER ${RISCV_TOOLCHAIN_PATH}/bin/riscv32-unknown-elf-gcc)
 set(CMAKE_CXX_COMPILER ${RISCV_TOOLCHAIN_PATH}/bin/riscv32-unknown-elf-g++)
 
+#OBJCOPY
+find_program(MY_RISCV_OBJCOPY 
+    NAMES riscv32-unknown-elf-objcopy
+    HINTS ${RISCV_TOOLCHAIN_PATH}/bin
+    DOC "objcopy for RISC-V"
+    CACHE FILEPATH "objcopy location"
+)
+
+if(NOT MY_RISCV_OBJCOPY)
+    message(WARNING "OBJCOPY not found.")
+endif()
+
 # GDB debugger
-find_program(CMAKE_GDB 
+find_program(MY_RISCV_GDB 
     NAMES riscv32-unknown-elf-gdb gdb
     HINTS ${RISCV_TOOLCHAIN_PATH}/bin
     DOC "GDB debugger for RISC-V"
     CACHE FILEPATH "GDB debugger location"
 )
 
-if(NOT CMAKE_GDB)
+if(NOT MY_RISCV_GDB)
     message(WARNING "GDB not found. Debug target will not be available.")
 endif()

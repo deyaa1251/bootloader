@@ -556,7 +556,7 @@ pip3 install fusesoc
 2. **Build Firmware**:
    ```CMake
    cd sw/
-   cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug 
+   cmake -S . --toolchain toolchain.cmake -B build -DRISCV_TOOLCHAIN_PATH=/opt/riscv -DCMAKE_BUILD_TYPE=Debug
    cmake --build build
    ```
 
@@ -712,8 +712,11 @@ The bootloader is implemented in [`sw/simulate_flash.c`](sw/simulate_flash.c). I
 ### Quick Start
 
 ```bash
-sw/build.sh
-./build/marno_soc_main_0/sim-verilator/Vtop_verilator -E hello_world.elf -c 50000
+cd sw
+cmake -S . --toolchain toolchain.cmake -B build -DRISCV_TOOLCHAIN_PATH=/opt/riscv -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+cd ..
+./build/marno_soc_main_0/sim-verilator/Vtop_verilator -E sw/build/simulate_flash.elf -c 50000 +firmware=sw/build/image/firmware.hex
 cat uart0.log
 ```
 

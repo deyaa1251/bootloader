@@ -22,9 +22,9 @@ target_compile_options(simulate_flash PRIVATE
 target_link_options(simulate_flash PRIVATE -T${CMAKE_CURRENT_SOURCE_DIR}/link.ld -mcmodel=medany -nostdlib -nostartfiles)
 
 # GDB debugging target
-if(CMAKE_GDB)
+if(MY_RISCV_GDB)
     add_custom_target(gdb_simulate_flash
-        COMMAND ${CMAKE_GDB} $<TARGET_FILE:simulate_flash> -ex "target extended-remote :3333" 
+        COMMAND ${MY_RISCV_GDB} $<TARGET_FILE:simulate_flash> -ex "target extended-remote :3333" 
         DEPENDS simulate_flash
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
         COMMENT "Starting GDB debugger with simulate_flash.elf"

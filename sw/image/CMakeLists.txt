@@ -13,7 +13,7 @@ target_link_options(${MY_TARGET_NAME} PRIVATE -T${CMAKE_CURRENT_SOURCE_DIR}/link
 
 # post build command to convert the firmware to binary format using objcopy
 add_custom_command(TARGET ${MY_TARGET_NAME} POST_BUILD
-    COMMAND ${CMAKE_OBJCOPY}
+    COMMAND ${MY_RISCV_OBJCOPY}
     -O binary
     $<TARGET_FILE:${MY_TARGET_NAME}>
     $<TARGET_FILE_DIR:${MY_TARGET_NAME}>/${MY_TARGET_NAME}.bin
