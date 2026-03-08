@@ -30,7 +30,7 @@ ELF_BASENAME="${ELF_FILENAME%.elf}"
 ELF_DIR=$(dirname "$ELF")
 
 pkill -f Vtop_verilator 2>/dev/null || true
-pkill -f "openocd -f $IBEX_ROOT/openocd.cfg" 2>/dev/null || true
+pkill -f openocd 2>/dev/null || true
 pkill -f tmux 2>/dev/null || true
 sleep 0.3
 
@@ -51,5 +51,9 @@ tmux new-session -d -s debug \; \
     split-window -v \; \
     send-keys "tail -f openocd.log" Enter \; \
     split-window -h \; \
+<<<<<<< HEAD
     send-keys "cmake --build build --target debug" Enter \; \
+=======
+    send-keys "cmake --build build --target gdb_simulate_flash" Enter \; \
+>>>>>>> ee0a3a7 (Launch gdb wth simulate_uart from cmake. Make debug.sh callable from)
     attach-session -t debug

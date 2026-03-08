@@ -14,12 +14,16 @@ target_sources(simulate_flash PRIVATE
     simulate_flash.c
     boot.S
 )
-target_compile_options(simulate_flash PRIVATE $<$<CONFIG:Debug>:-g -O0 -DDEBUG>)
+target_compile_options(simulate_flash PRIVATE 
+    $<$<CONFIG:Debug>:-g -O0 -DDEBUG>
+    -march=rv32i
+    -mabi=ilp32
+)
 target_link_options(simulate_flash PRIVATE -T${CMAKE_CURRENT_SOURCE_DIR}/link.ld -mcmodel=medany -nostdlib -nostartfiles)
 
 # GDB debugging target
 if(CMAKE_GDB)
-    add_custom_target(debug
+    add_custom_target(gdb_simulate_flash
         COMMAND ${CMAKE_GDB} $<TARGET_FILE:simulate_flash> -ex "target extended-remote :3333" 
         DEPENDS simulate_flash
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
