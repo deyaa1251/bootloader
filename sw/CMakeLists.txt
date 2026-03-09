@@ -15,11 +15,16 @@ target_sources(simulate_flash PRIVATE
     simulate_flash.c
     boot.S
 )
-target_compile_options(simulate_flash PRIVATE 
-    $<$<CONFIG:Debug>:-g -O0 -DDEBUG>
-    -march=rv32i
-    -mabi=ilp32
-)
+ target_compile_options(simulate_flash PRIVATE
+      $<$<CONFIG:Debug>:-g -O0 -DDEBUG>
+      -march=rv32imc
+      -mabi=ilp32
+      -static
+      -mcmodel=medany
+      -Wall
+      -fvisibility=hidden
+      -ffreestanding
+  )
 target_link_options(simulate_flash PRIVATE -T${CMAKE_CURRENT_SOURCE_DIR}/link.ld -mcmodel=medany -nostdlib -nostartfiles)
 
 # GDB debugging target
