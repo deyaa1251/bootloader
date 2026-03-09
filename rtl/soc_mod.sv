@@ -64,6 +64,20 @@ module soc_mod #(
   jtag_pkg::jtag_req_t jtag_req;
   jtag_pkg::jtag_rsp_t jtag_rsp;
   logic                debug_req;
+  logic              irq_timer;
+  logic              irq_plic;
+  logic              msip_plic;
+  // Added by Deyaa Al-Khatib at 6th of mar 2026
+  logic              intr_uart_tx_watermark;
+  logic              intr_uart_rx_watermark;
+  logic              intr_uart_tx_done;
+  logic              intr_uart_rx_overflow;
+  logic              intr_uart_rx_frame_err;
+  logic              intr_uart_rx_break_err;
+  logic              intr_uart_rx_timeout;
+  logic              intr_uart_rx_parity_err;
+  logic              intr_uart_tx_empty;
+  //end of addition 
   // Instantiate our Ibex CPU.
   ibex_top_tracing #(
     .MHPMCounterNum  ( 10                  ),
@@ -106,9 +120,9 @@ module soc_mod #(
     .data_rdata_intg_i ('0),
     .data_err_i        (ibex_err),
 
-    .irq_software_i (1'b0),
-    .irq_timer_i    (1'b0),
-    .irq_external_i (1'b0),
+    .irq_software_i (msip_plic),
+    .irq_timer_i    (irq_timer),
+    .irq_external_i (irq_plic),
     .irq_fast_i     (15'b0),
     .irq_nm_i       (1'b0),
 
@@ -142,15 +156,15 @@ module soc_mod #(
     .tl_o (tl_uart_d2h),
 
     // Interrupts.
-    .intr_tx_watermark_o  ( ),
-    .intr_tx_empty_o      ( ),
-    .intr_rx_watermark_o  ( ),
-    .intr_tx_done_o       ( ),
-    .intr_rx_overflow_o   ( ),
-    .intr_rx_frame_err_o  ( ),
-    .intr_rx_break_err_o  ( ),
-    .intr_rx_timeout_o    ( ),
-    .intr_rx_parity_err_o ( )
+    .intr_tx_watermark_o  (intr_uart_tx_watermark),
+    .intr_tx_empty_o      (intr_uart_tx_empty),
+    .intr_rx_watermark_o  (intr_uart_rx_watermark),
+    .intr_tx_done_o       (intr_uart_tx_done),
+    .intr_rx_overflow_o   (intr_uart_rx_overflow),
+    .intr_rx_frame_err_o  (intr_uart_rx_frame_err),
+    .intr_rx_break_err_o  (intr_uart_rx_break_err),
+    .intr_rx_timeout_o    (intr_uart_rx_timeout),
+    .intr_rx_parity_err_o (intr_uart_rx_parity_err)
   );
   spi_host spi_host(
     .clk_i,
@@ -227,7 +241,10 @@ module soc_mod #(
   tlul_pkg::tl_d2h_t tl_rv_dm_mem_d2h;
   tlul_pkg::tl_h2d_t tl_rv_dm_regs_h2d;
   tlul_pkg::tl_d2h_t tl_rv_dm_regs_d2h;
-
+  tlul_pkg::tl_h2d_t tl_rv_timer_h2d;
+  tlul_pkg::tl_d2h_t tl_rv_timer_d2h;
+  tlul_pkg::tl_h2d_t tl_rv_plic_h2d;
+  tlul_pkg::tl_d2h_t tl_rv_plic_d2h;
 
  always_ff @(posedge clk_i or negedge rst_sys_ni) begin
     if (!rst_sys_ni) begin
@@ -256,6 +273,10 @@ module soc_mod #(
     .tl_ibex_lsu_o (tl_ibex_lsu_d2h),
 
     // Device interfaces.
+    .tl_rv_plic_o (tl_rv_plic_h2d),
+    .tl_rv_plic_i (tl_rv_plic_d2h),
+    .tl_rv_timer_o(tl_rv_timer_h2d),
+    .tl_rv_timer_i(tl_rv_timer_d2h),
     .tl_sram_o (tl_sram_h2d),
     .tl_sram_i (tl_sram_d2h),
     .tl_uart_o (tl_uart_h2d),
@@ -390,4 +411,39 @@ module soc_mod #(
     .jtag_i               (jtag_req),
     .jtag_o               (jtag_rsp)
   );
+
+
+
+
+ rv_timer u_rv_timer (
+      .clk_i,
+      .rst_ni   (rst_sys_ni),
+      .tl_i     (tl_rv_timer_h2d),
+      .tl_o     (tl_rv_timer_d2h),
+      .alert_rx_i ('0),
+      .alert_tx_o (   ),
+      .intr_timer_expired_hart0_timer0_o (irq_timer)
+    );
+ rv_plic u_rv_plic (
+      .clk_i,
+      .rst_ni     (rst_sys_ni),
+      .tl_i       (tl_rv_plic_h2d),
+      .tl_o       (tl_rv_plic_d2h),
+      .intr_src_i ({176'b0,
+                intr_uart_tx_empty,
+                intr_uart_rx_parity_err,
+                intr_uart_rx_timeout,
+                intr_uart_rx_break_err,
+                intr_uart_rx_frame_err,
+                intr_uart_rx_overflow,
+                intr_uart_tx_done,
+                intr_uart_rx_watermark,
+                intr_uart_tx_watermark,
+                1'b0}), 
+      .irq_o      (irq_plic),
+      .irq_id_o   ( ),
+      .msip_o     (msip_plic),
+      .alert_rx_i (prim_alert_pkg::ALERT_RX_DEFAULT),
+      .alert_tx_o ( )
+    );
 endmodule

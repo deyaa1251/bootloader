@@ -2,10 +2,10 @@ Simulation of your SoC
 ======================
 
 Tracing can be toggled by sending SIGUSR1 to this process:
-$ kill -USR1 1052808
+$ kill -USR1 44104
 
-UART: Created /dev/pts/4 for uart0. Connect to it with any terminal program, e.g.
-$ screen /dev/pts/4
+UART: Created /dev/pts/3 for uart0. Connect to it with any terminal program, e.g.
+$ screen /dev/pts/3
 UART: Additionally writing all UART output to 'uart0.log'.
 
 JTAG: Virtual JTAG interface jtag0 is listening on port 44853. Use
@@ -15,3 +15,24 @@ OpenOCD and the following configuration to connect:
   remote_bitbang port 44853
 
 Simulation running, end by pressing CTRL-c.
+TOP.top_verilator.u_soc_mod.u_ibex_top_tracing.u_ibex_tracer.unnamedblk2.unnamedblk3: Writing execution trace to trace_core_00000000.log
+jtag0: Accepted client connection
+Simulation timeout of 10000000 cycles reached, shutting down simulation.
+
+Simulation statistics
+=====================
+Executed cycles:  10000000
+Wallclock time:   794.078 s
+Simulation speed: 12593.2 cycles/s (12.5932 kHz)
+
+Performance Counters
+====================
+Cycles:                     9999995
+Instructions Retired:       4934154
+LSU Busy:                   175936
+Fetch Wait:                 2506567
+Loads:                      46858
+Stores:                     19702
+Jumps:                      2372455
+Conditional Branches:       34304
+Taken Conditional Branches: 10795
