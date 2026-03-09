@@ -7,6 +7,10 @@ filesets:
       - lowrisc:ibex:ibex_top_tracing
       - lowrisc:ip:uart
       - lowrisc:ip:spi_host
+      #Added by Deyaa on 4th of march 2026
+      - lowrisc:ip:rv_timer:0.1
+      - lowrisc:opentitan:top_earlgrey_rv_plic
+      #end
       - lowrisc:ip:rv_dm
       - lowrisc:ip:xbar_main
       - lowrisc:ip:spi_device_pkg 

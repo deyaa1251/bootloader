@@ -54,6 +54,30 @@
         size_byte: "0x00001000",
       }],
     },
+    //Added by Deyaa Alkhateeb 4th of march 2026 9:30 AM
+    {
+      name: "rv_timer",
+      type: "device",
+      clock: "clk_i",
+      reset: "rst_ni",
+      xbar: false,
+       addr_range: [{
+      base_addr: "0x40500000",
+      size_byte: "0x00000200",
+    }]
+    },
+    {
+    name: "rv_plic",
+    type: "device",
+    clock: "clk_i",
+    reset: "rst_ni",
+    xbar: false,
+    addr_range: [{
+      base_addr: "0x48000000",
+      size_byte: "0x08000000",
+    }]
+    },
+    //end
     //Added by Deyaa Alkhateeb 17th of feb 2026 9:30 AM
     {
       name: "spi_host",
@@ -102,10 +126,12 @@
       "rv_dm_mem",
       "rv_dm_regs",
       "spi_host",
+      "rv_timer",
+      "rv_plic"
       //end
     ],
     ibex_instr: ["sram", "rv_dm_mem"],
-    rv_dm_sba: ["sram", "uart", "spi_host"] //added uart and spi to be able to access the registers for debugging
+    rv_dm_sba: ["sram", "uart", "spi_host", "rv_timer", "rv_plic"] //added uart and spi to be able to access the registers for debugging
   },
 }
 

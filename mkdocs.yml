@@ -45,3 +45,4 @@ nav:
   - Home: index.md
   - SPI Host: spi.md
   - Debug Module: rv_dm.md
+#mkdocs serve
