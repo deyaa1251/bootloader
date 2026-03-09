@@ -1,7 +1,13 @@
 set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_PROCESSOR riscv32)
 
+
+if (EXISTS "/opt/riscv/bin/riscv32-unknown-elf-gcc")
 set(RISCV_TOOLCHAIN_PATH "/opt/riscv" CACHE PATH "Path to the RISC-V toolchain")
+elseif (EXISTS "/usr/bin/riscv32-unknown-elf-gcc")
+set(RISCV_TOOLCHAIN_PATH "/usr" CACHE PATH "Path to the RISC-V toolchain")
+endif()
+
 # Check environment variable first
 if(NOT EXISTS "${RISCV_TOOLCHAIN_PATH}/bin/riscv32-unknown-elf-gcc")
     #bail out

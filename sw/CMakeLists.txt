@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 project(vtx_bootloader)
+enable_language(ASM)
 
 set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 set(CYCLES "${2\:-10000000}")
