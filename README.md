@@ -540,37 +540,28 @@ uint32_t status = DEV_READ(SPI_HOST_BASE + SPI_HOST_STATUS);
 pip3 install -r python-requirements.txt
 ```
 
-**FuseSoC:**
-```bash
-pip3 install fusesoc
-```
+
 
 ### Build Process
 
-1. **Generate Crossbar** (if `xbar_main.hjson` changed):
-   ```bash
-   # OpenTitan xbar generator (vendored)
-   vendor/lowrisc_ip/util/tlgen.py -t rtl util/xbar_main.hjson
-   ```
 
-2. **Build Firmware**:
+1. **Build Firmware**:
    ```CMake
    cd sw/
-   cmake -S . --toolchain toolchain.cmake -B build -DRISCV_TOOLCHAIN_PATH=/opt/riscv -DCMAKE_BUILD_TYPE=Debug
+   cmake -S . --toolchain toolchain.cmake -B build -DRISCV_TOOLCHAIN_PATH=/opt/riscv -DCMAKE_BUILD_TYPE=Release
    cmake --build build
    ```
 
-3. **Build Simulation**:
+2. **Build Simulation**:
    ```bash
    fusesoc --cores-root=. run --target=sim --setup --build marno:soc:main
    ```
    This generates Verilator C++ from RTL and compiles the executable.
 
-4. **Run Simulation**:
+3. **Run Simulation**:
    ```bash
-   ./build/marno_soc_main_0/sim-verilator/Vtop_verilator \
-     --meminit=ram,sw/hello_world.vmem \
-     --trace-fst --trace-start 0
+   ./build/marno_soc_main_0/sim-verilator/Vtop_verilator -E your_elf.elf -c 10000000(optional)
+   
    ```
 
 **Command-line Options:**
