@@ -35,10 +35,9 @@ pkill -f tmux 2>/dev/null || true
 sleep 0.3
 
 echo "[1/4] Building the ELF.."
-#Base ELF name is the same as the cmake target name
-cmake --build build --target $ELF_BASENAME 
+cmake --build $IBEX_ROOT/sw/build --target $ELF_BASENAME
 echo "[2/4] Starting simulation..."
-$SIM -E $ELF -c $CYCLES +firmware=$ELF_DIR/image/firmware.hex > sim.log 2>&1 &
+$SIM -E $ELF -c $CYCLES +firmware=$ELF_DIR/image/firmware.hex --trace=$IBEX_ROOT/sim.fst > sim.log 2>&1 &
 echo "[3/4] Waiting for JTAG socket..."
 sleep 3
 echo "[4/4] Starting OpenOCD..."
@@ -51,5 +50,5 @@ tmux new-session -d -s debug \; \
     split-window -v \; \
     send-keys "tail -f openocd.log" Enter \; \
     split-window -h \; \
-    send-keys "cmake --build build --target gdb_simulate_flash" Enter \; \
+    send-keys "riscv32-unknown-elf-gdb $ELF -ex 'target extended-remote :3333'" Enter \; \
     attach-session -t debug

@@ -22,7 +22,6 @@ module top_verilator (input logic clk_i, rst_ni);
   ) u_soc_mod (
     .clk_i,
     .rst_ni,
-    .rst_sys_ni(rst_ni_combined), // Debugging rst option added
 
     .uart_rx_i (uart_rx),
     .uart_tx_o (uart_tx),
@@ -50,7 +49,7 @@ module top_verilator (input logic clk_i, rst_ni);
     .FREQ ( 50_000_000 )
   ) u_uartdpi (
     .clk_i,
-    .rst_ni(rst_ni_combined),
+    .rst_ni,
     .active(1'b1       ),
     .tx_o  (uart_rx),
     .rx_i  (uart_tx)

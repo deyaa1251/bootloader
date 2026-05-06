@@ -4,7 +4,6 @@ module soc_mod #(
   // Clock and reset.
   input  logic clk_i,
   input  logic rst_ni,
-  input  logic rst_sys_ni,
 
   // UART receive and transmit.
   input  logic uart_rx_i,
@@ -90,7 +89,7 @@ module soc_mod #(
     .DmBaseAddr      ( 32'h00010000        )
   ) u_ibex_top_tracing (
     .clk_i,
-    .rst_ni(rst_sys_ni),
+    .rst_ni,
 
     .test_en_i   ('b0),
     .scan_rst_ni (1'b1),
@@ -145,7 +144,7 @@ module soc_mod #(
   // Instantiate our UART block.
   uart u_uart (
     .clk_i,
-    .rst_ni(rst_sys_ni),
+    .rst_ni,
 
     .cio_rx_i    (uart_rx_i),
     .cio_tx_o    (uart_tx_o),
@@ -168,7 +167,7 @@ module soc_mod #(
   );
   spi_host spi_host(
     .clk_i,
-    .rst_ni(rst_sys_ni),
+    .rst_ni,
 
 
     .tl_i(tl_spi_host_h2d),
@@ -196,7 +195,7 @@ module soc_mod #(
   prim_ram_2p #(
     .Width           ( DataWidth                         ),
     .DataBitsPerMask ( 8                                 ),
-    .Depth           ( 2 ** (SramAddrWidth - AddrOffset) ),
+    .Depth           ( 2 ** (SramAddrWidth) ),
     .MemInitFile     ( SramInitFile                      )
   ) u_ram (
     .clk_a_i (clk_i),
@@ -246,8 +245,8 @@ module soc_mod #(
   tlul_pkg::tl_h2d_t tl_rv_plic_h2d;
   tlul_pkg::tl_d2h_t tl_rv_plic_d2h;
 
- always_ff @(posedge clk_i or negedge rst_sys_ni) begin
-    if (!rst_sys_ni) begin
+ always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) begin
       sram_data_rvalid <= '0;
     end else begin
       sram_data_rvalid <= sram_data_req & ~sram_data_we;
@@ -266,7 +265,7 @@ module soc_mod #(
   xbar_main xbar (
     // Clock and reset.
     .clk_i,
-    .rst_ni(rst_sys_ni),
+    .rst_ni,
 
     // Host interfaces.
     .tl_ibex_lsu_i (tl_ibex_lsu_h2d),
@@ -301,7 +300,7 @@ module soc_mod #(
     .EnableDataIntgGen(1)
   ) ibex_lsu_host_adapter (
     .clk_i,
-    .rst_ni(rst_sys_ni),
+    .rst_ni,
 
     .req_i        (ibex_req),
     .gnt_o        (ibex_gnt),
@@ -326,7 +325,7 @@ module soc_mod #(
       .EnableDataIntgGen(1)
   ) ibex_instr_host_adapter (
       .clk_i,
-      .rst_ni(rst_sys_ni),
+      .rst_ni,
 
       .req_i        (ibex_instr_req),
       .gnt_o        (ibex_instr_gnt),
@@ -348,11 +347,11 @@ module soc_mod #(
     );
   // TileLink device adapter to connect SRAM to bus.
   tlul_adapter_sram #(
-    .SramAw           ( SramAddrWidth - AddrOffset ),
+    .SramAw           ( SramAddrWidth),
     .EnableRspIntgGen ( 0                          )
   ) sram_a_device_adapter (
     .clk_i,
-    .rst_ni(rst_sys_ni),
+    .rst_ni,
 
     // TL-UL interface.
     .tl_i        (tl_sram_h2d),
@@ -388,7 +387,7 @@ module soc_mod #(
     .clk_i,
     .clk_lc_i             (clk_i),
     .rst_ni,
-    .rst_lc_ni            (rst_sys_ni),
+    .rst_lc_ni            (1'b1),
     .next_dm_addr_i       ('0),
     .lc_hw_debug_en_i     (lc_ctrl_pkg::On),
     .lc_dft_en_i          (lc_ctrl_pkg::Off),
@@ -417,7 +416,7 @@ module soc_mod #(
 
  rv_timer u_rv_timer (
       .clk_i,
-      .rst_ni   (rst_sys_ni),
+      .rst_ni   ,
       .tl_i     (tl_rv_timer_h2d),
       .tl_o     (tl_rv_timer_d2h),
       .alert_rx_i ('0),
@@ -426,7 +425,7 @@ module soc_mod #(
     );
  rv_plic u_rv_plic (
       .clk_i,
-      .rst_ni     (rst_sys_ni),
+      .rst_ni    ,
       .tl_i       (tl_rv_plic_h2d),
       .tl_o       (tl_rv_plic_d2h),
       .intr_src_i ({176'b0,

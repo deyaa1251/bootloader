@@ -2,6 +2,8 @@
 
 ## Overview
 
+![](images/rv_dm.png)
+
 ## How to Debug (Quick Start)
 The opentitan uses a debugger that is compliant with the RISC-V [RISC-V Debug Specification version 0.13.2](https://github.com/riscv/riscv-debug-spec/raw/4e0bb0fc2d843473db2356623792c6b7603b94d4/riscv-debug-release.pdf) which makes the connection to the openocd and by concequence GDB is seemless.
 

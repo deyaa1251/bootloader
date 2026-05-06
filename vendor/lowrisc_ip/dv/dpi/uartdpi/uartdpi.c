@@ -47,6 +47,7 @@ void *uartdpi_create(const char *name, const char *log_file_path) {
   assert(rv != -1);
 
   rv = ttyname_r(ctx->device, ctx->ptyname, 64);
+  close(ctx->device);
   assert(rv == 0 && "ttyname_r failed");
 
   int cur_flags = fcntl(ctx->host, F_GETFL, 0);
@@ -101,7 +102,6 @@ void uartdpi_close(void *ctx_void) {
   }
 
   close(ctx->host);
-  close(ctx->device);
 
   if (ctx->log_file) {
     // Always ensure the log file is flushed (most important when writing
