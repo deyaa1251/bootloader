@@ -1,0 +1,1765 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Ibex-based SoC simulation environment">
+      
+      
+      
+        <link rel="canonical" href="https://the-fifth-semiconductor.github.io/Ibex-simulation-env/zephyr_guide/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Zephyr RTOS on OpenTitan-based SoCs — Complete Guide - Ibex Simulation Environment</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#zephyr-rtos-on-opentitan-based-socs-complete-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Ibex Simulation Environment" class="md-header__button md-logo" aria-label="Ibex Simulation Environment" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ibex Simulation Environment
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Zephyr RTOS on OpenTitan-based SoCs — Complete Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/The-Fifth-Semiconductor/Ibex-simulation-env" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    The-Fifth-Semiconductor/Ibex-simulation-env
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../spi/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SPI Host
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../rv_dm/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Debug Module
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Ibex Simulation Environment" class="md-nav__button md-logo" aria-label="Ibex Simulation Environment" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Ibex Simulation Environment
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/The-Fifth-Semiconductor/Ibex-simulation-env" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    The-Fifth-Semiconductor/Ibex-simulation-env
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SPI Host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rv_dm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debug Module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-understanding-the-zephyr-boardsoc-file-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 1 — Understanding the Zephyr Board/SoC File Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 1 — Understanding the Zephyr Board/SoC File Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-three-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Three Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#board-layer-files-and-their-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Board Layer Files and Their Jobs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#soc-layer-files-and-their-jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SoC Layer Files and Their Jobs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-dts-driver-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The DTS → Driver Connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-the-karam-soc-board-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 2 — The Karam SoC Board Port
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 2 — The Karam SoC Board Port">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-directory-structure-created" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Directory Structure Created
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-device-tree-karamdts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 The Device Tree (karam.dts)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-the-defconfig-karam_defconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 The Defconfig (karam_defconfig)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-critical-kconfig-max_irq_per_aggregator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Critical Kconfig: MAX_IRQ_PER_AGGREGATOR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-plic-interrupt-map-for-karam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 PLIC Interrupt Map for Karam
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-3-the-interrupt-driven-uart-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 3 — The Interrupt-Driven UART Driver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 3 — The Interrupt-Driven UART Driver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-why-interrupt-driven-uart-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Why Interrupt-Driven UART Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-what-was-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 What Was Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-the-uartdpi-pty-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 The uartdpi PTY Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-the-slpbk-sys-loopback-pitfall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 The SLPBK (Sys Loopback) Pitfall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-4-building-and-running-the-karam-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 4 — Building and Running the Karam Shell
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 4 — Building and Running the Karam Shell">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Build
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-run-on-karam-verilator-sim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Run on Karam Verilator Sim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-useful-shell-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Useful Shell Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-5-opentitan-earl-grey-upstream-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 5 — OpenTitan Earl Grey Upstream Fixes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 5 — OpenTitan Earl Grey Upstream Fixes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Background
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-bug-1-missing-pinmux-board-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Bug 1 — Missing Pinmux Board Init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-bug-2-wrong-rv_timer_base-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Bug 2 — Wrong RV_TIMER_BASE Address
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-bug-3-pwrmgr-cdc-sync-infinite-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Bug 3 — pwrmgr CDC Sync Infinite Loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-final-socc-after-all-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Final soc.c After All Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-6-the-zephyr-boot-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 6 — The Zephyr Boot Sequence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-7-enabling-shell-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 7 — Enabling Shell Features
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 7 — Enabling Shell Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-kconfig-options-for-common-shell-modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Kconfig Options for Common Shell Modules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-writing-a-custom-shell-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Writing a Custom Shell Command
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-8-debugging-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 8 — Debugging Techniques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 8 — Debugging Techniques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-using-the-ibex-instruction-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Using the Ibex Instruction Trace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-using-devmem-for-live-register-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Using devmem for Live Register Inspection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-using-kernel-threads-to-debug-hangs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Using kernel threads to Debug Hangs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-9-upstream-pr-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 9 — Upstream PR Submission
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 9 — Upstream PR Submission">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-the-three-fixes-as-a-pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 The Three Fixes as a PR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-contribution-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Contribution Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-10-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 10 — Quick Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 10 — Quick Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#build-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zephyr-sdk-version-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zephyr SDK Version Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#elf-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ELF Locations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/The-Fifth-Semiconductor/Ibex-simulation-env/edit/main/docs/zephyr_guide.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="zephyr-rtos-on-opentitan-based-socs-complete-guide">Zephyr RTOS on OpenTitan-based SoCs — Complete Guide<a class="headerlink" href="#zephyr-rtos-on-opentitan-based-socs-complete-guide" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>This document covers everything done to bring Zephyr RTOS onto two platforms:</p>
+<ol>
+<li><strong>Karam SoC</strong> — a custom RISC-V SoC built from OpenTitan IP, with a fully custom Zephyr board port, interrupt-driven UART driver, PLIC, rv_timer, and interactive shell</li>
+<li><strong>OpenTitan Earl Grey</strong> — the full upstream OpenTitan chip running on Bazel/Verilator simulation, including three upstream bug fixes submitted as a PR</li>
+</ol>
+<p>Both platforms share the same Ibex RV32IMC core, TL-UL bus fabric, and OpenTitan peripheral IP. Everything learned on one transfers directly to the other.</p>
+<hr />
+<h2 id="part-1-understanding-the-zephyr-boardsoc-file-structure">Part 1 — Understanding the Zephyr Board/SoC File Structure<a class="headerlink" href="#part-1-understanding-the-zephyr-boardsoc-file-structure" title="Permanent link">&para;</a></h2>
+<p>Before writing a single line of code, you must understand how Zephyr organizes its hardware support. There are three distinct layers, each owning different responsibilities.</p>
+<h3 id="the-three-layers">The Three Layers<a class="headerlink" href="#the-three-layers" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Application layer   →  prj.conf, app CMakeLists.txt, main.c
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Board layer         →  board.dts, board_defconfig, board.c, CMakeLists.txt, board.yml, Kconfig
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>SoC layer           →  soc.c, soc.yml, Kconfig.soc, Kconfig.defconfig, CMakeLists.txt
+</code></pre></div>
+<p><strong>The rule for deciding which layer owns something:</strong>
+- If it is specific to one physical board (pin assignments, onboard LEDs, specific connectors) → board layer
+- If it applies to any board using this SoC family (clock init, interrupt controller config, core-level setup) → SoC layer
+- If it is application behavior → application layer</p>
+<h3 id="board-layer-files-and-their-jobs">Board Layer Files and Their Jobs<a class="headerlink" href="#board-layer-files-and-their-jobs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>board.yml</code></td>
+<td>Declares the board to west: SoC family, vendor, supported qualifiers</td>
+</tr>
+<tr>
+<td><code>board.dts</code></td>
+<td>Device tree — describes all hardware: peripherals, base addresses, interrupts, clocks</td>
+</tr>
+<tr>
+<td><code>board_defconfig</code></td>
+<td>Default Kconfig selections for this board (what drivers to enable by default)</td>
+</tr>
+<tr>
+<td><code>CMakeLists.txt</code></td>
+<td>Adds <code>board.c</code> to the build</td>
+</tr>
+<tr>
+<td><code>board.c</code></td>
+<td>Early hardware init — pinmux, clock routing, anything that must run before drivers</td>
+</tr>
+<tr>
+<td><code>Kconfig</code></td>
+<td>Board-specific Kconfig options exposed to menuconfig</td>
+</tr>
+</tbody>
+</table>
+<h3 id="soc-layer-files-and-their-jobs">SoC Layer Files and Their Jobs<a class="headerlink" href="#soc-layer-files-and-their-jobs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>soc.yml</code></td>
+<td>Declares the SoC to Zephyr: architecture, series, CPU</td>
+</tr>
+<tr>
+<td><code>soc.c</code></td>
+<td>SoC-level early init: timer enable, core-level hardware that all boards share</td>
+</tr>
+<tr>
+<td><code>Kconfig.soc</code></td>
+<td>Declares the SoC Kconfig symbol</td>
+</tr>
+<tr>
+<td><code>Kconfig.defconfig</code></td>
+<td>Default values for SoC-level Kconfig options (e.g. NUM_IRQS)</td>
+</tr>
+<tr>
+<td><code>CMakeLists.txt</code></td>
+<td>Adds soc.c and any SoC-level assembly to the build</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-dts-driver-connection">The DTS → Driver Connection<a class="headerlink" href="#the-dts-driver-connection" title="Permanent link">&para;</a></h3>
+<p>This is the most important thing to understand. When you write:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nl">uart0</span><span class="p">:</span><span class="w"> </span><span class="nf">serial</span><span class="o">@</span><span class="mi">80000000</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="kr">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;lowrisc,opentitan-uart&quot;</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kr">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x80000000</span><span class="w"> </span><span class="mh">0x1000</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">interrupts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="kr">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;okay&quot;</span><span class="p">;</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">};</span>
+</code></pre></div></p>
+<p>Zephyr does the following chain:
+1. Sees <code>compatible = "lowrisc,opentitan-uart"</code>
+2. Finds the binding file <code>dts/bindings/serial/lowrisc,opentitan-uart.yaml</code>
+3. The driver <code>drivers/serial/uart_opentitan.c</code> declares <code>DT_DRV_COMPAT lowrisc_opentitan_uart</code>
+4. <code>DEVICE_DT_INST_DEFINE</code> macro auto-generates the device struct from DTS properties
+5. The driver's <code>config</code> struct gets <code>base</code>, <code>nco_reg</code>, and <code>irq_config_func</code> populated from DTS</p>
+<p>You never manually pass a base address to a driver. The DTS is the single source of truth.</p>
+<hr />
+<h2 id="part-2-the-karam-soc-board-port">Part 2 — The Karam SoC Board Port<a class="headerlink" href="#part-2-the-karam-soc-board-port" title="Permanent link">&para;</a></h2>
+<h3 id="21-directory-structure-created">2.1 Directory Structure Created<a class="headerlink" href="#21-directory-structure-created" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>zephyrproject2/zephyr/
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>├── boards/TheFifth/karam/
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>│   ├── board.yml
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>│   ├── karam.dts
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>│   ├── karam_defconfig
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>│   ├── CMakeLists.txt
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>│   └── karam.c  (pinmux/early init — not needed for karam, UART is direct)
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>└── soc/TheFifth/karam/
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    ├── soc.yml
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    ├── soc.c
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    ├── Kconfig.soc
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    ├── Kconfig.defconfig
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    └── CMakeLists.txt
+</code></pre></div>
+<h3 id="22-the-device-tree-karamdts">2.2 The Device Tree (karam.dts)<a class="headerlink" href="#22-the-device-tree-karamdts" title="Permanent link">&para;</a></h3>
+<p>The DTS describes the karam memory map:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">/dts-v1/</span><span class="p">;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nf">/</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="kr">#address-cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="kr">#size-cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nf">chosen</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">        </span><span class="n">zephyr</span><span class="p">,</span><span class="n">console</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">uart0</span><span class="p">;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="n">zephyr</span><span class="p">,</span><span class="n">shell-uart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">uart0</span><span class="p">;</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="n">zephyr</span><span class="p">,</span><span class="n">sram</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">sram0</span><span class="p">;</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="nl">sram0</span><span class="p">:</span><span class="w"> </span><span class="nf">memory</span><span class="o">@</span><span class="mi">100000</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="kr">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;mmio-sram&quot;</span><span class="p">;</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">        </span><span class="kr">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x100000</span><span class="w"> </span><span class="mh">0x20000</span><span class="o">&gt;</span><span class="p">;</span><span class="w">   </span><span class="cm">/* 128KB at 0x100000 */</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">    </span><span class="nf">soc</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">        </span><span class="kr">#address-cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">        </span><span class="kr">#size-cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">        </span><span class="kr">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;simple-bus&quot;</span><span class="p">;</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">        </span><span class="kr">ranges</span><span class="p">;</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">        </span><span class="cm">/* PLIC — SiFive-compatible, 186 interrupt sources */</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">        </span><span class="nl">plic</span><span class="p">:</span><span class="w"> </span><span class="nf">interrupt-controller</span><span class="o">@</span><span class="mi">48000000</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">            </span><span class="kr">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;sifive,plic-1.0.0&quot;</span><span class="p">;</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">            </span><span class="kr">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x48000000</span><span class="w"> </span><span class="mh">0x4000000</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">            </span><span class="o">#</span><span class="n">interrupt-cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="w">            </span><span class="n">interrupt-controller</span><span class="p">;</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="w">            </span><span class="n">riscv</span><span class="p">,</span><span class="n">max-priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">7</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="w">            </span><span class="n">riscv</span><span class="p">,</span><span class="n">ndev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">186</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="w">        </span><span class="p">};</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="w">        </span><span class="cm">/* rv_timer — standard RISC-V machine timer */</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="w">        </span><span class="nl">mtimer</span><span class="p">:</span><span class="w"> </span><span class="nf">timer</span><span class="o">@</span><span class="mi">40500000</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="w">            </span><span class="kr">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;riscv,machine-timer&quot;</span><span class="p">;</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="w">            </span><span class="kr">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x40500110</span><span class="w"> </span><span class="mh">0x8</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x40500118</span><span class="w"> </span><span class="mh">0x8</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a><span class="w">            </span><span class="n">interrupts-extended</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&amp;</span><span class="na">cpu0_intc</span><span class="w"> </span><span class="mi">7</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="w">        </span><span class="p">};</span>
+<a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>
+<a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="w">        </span><span class="cm">/* UART0 */</span>
+<a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a><span class="w">        </span><span class="nl">uart0</span><span class="p">:</span><span class="w"> </span><span class="nf">serial</span><span class="o">@</span><span class="mi">80000000</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a><span class="w">            </span><span class="kr">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;lowrisc,opentitan-uart&quot;</span><span class="p">;</span>
+<a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a><span class="w">            </span><span class="kr">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x80000000</span><span class="w"> </span><span class="mh">0x1000</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a><span class="w">            </span><span class="n">interrupts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="w">            </span><span class="n">interrupt-parent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;&amp;</span><span class="na">plic</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a><span class="w">            </span><span class="n">clock-frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">50000000</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a><span class="w">            </span><span class="n">current-speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">115200</span><span class="o">&gt;</span><span class="p">;</span>
+<a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="w">            </span><span class="kr">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;okay&quot;</span><span class="p">;</span>
+<a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a><span class="w">        </span><span class="p">};</span>
+<a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a><span class="p">};</span>
+</code></pre></div>
+<p><strong>Key address map for karam:</strong>
+- SRAM: <code>0x100000</code> (128KB)
+- UART0: <code>0x80000000</code>
+- rv_timer mtime: <code>0x40500110</code>, mtimecmp: <code>0x40500118</code>
+- rv_plic: <code>0x48000000</code></p>
+<h3 id="23-the-defconfig-karam_defconfig">2.3 The Defconfig (karam_defconfig)<a class="headerlink" href="#23-the-defconfig-karam_defconfig" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>CONFIG_RISCV=y
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>CONFIG_SOC_SERIES_KARAM=y
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>CONFIG_BOARD_KARAM=y
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># Clock</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>CONFIG_SYS_CLOCK_HW_CYCLES_PER_SEC=50000000
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c1"># UART</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>CONFIG_SERIAL=y
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>CONFIG_UART_OPENTITAN=y
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="c1"># PLIC</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>CONFIG_RISCV_HAS_PLIC=y
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="c1"># Shell</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>CONFIG_SHELL=y
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>CONFIG_SHELL_BACKEND_SERIAL=y
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>CONFIG_SHELL_BACKEND_SERIAL_API_INTERRUPT_DRIVEN=y
+</code></pre></div>
+<h3 id="24-critical-kconfig-max_irq_per_aggregator">2.4 Critical Kconfig: MAX_IRQ_PER_AGGREGATOR<a class="headerlink" href="#24-critical-kconfig-max_irq_per_aggregator" title="Permanent link">&para;</a></h3>
+<p>This is the most important SoC-level Kconfig value. Without it, every IRQ calls <code>z_irq_spurious</code> and panics the kernel.</p>
+<p>In <code>soc/TheFifth/karam/Kconfig.defconfig</code>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">config</span><span class="w"> </span>MAX_IRQ_PER_AGGREGATOR
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">default</span><span class="w"> </span><span class="mi">187</span>
+</code></pre></div></p>
+<p>The value must be at least as large as the number of PLIC interrupt sources (186) plus one. Getting this wrong causes a kernel panic on the first interrupt with no useful error message.</p>
+<h3 id="25-plic-interrupt-map-for-karam">2.5 PLIC Interrupt Map for Karam<a class="headerlink" href="#25-plic-interrupt-map-for-karam" title="Permanent link">&para;</a></h3>
+<p>The karam SoC wires PLIC sources as follows:</p>
+<table>
+<thead>
+<tr>
+<th>PLIC Source</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Tied to 0 (reserved)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>intr_uart_tx_watermark</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>intr_uart_rx_watermark</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>intr_uart_tx_done</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>intr_uart_rx_overflow</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>intr_uart_rx_frame_err</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>intr_uart_rx_break_err</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>intr_uart_rx_timeout</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>intr_uart_rx_parity_err</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>intr_uart_tx_empty</code></td>
+</tr>
+</tbody>
+</table>
+<p>The DTS <code>interrupts</code> property for uart0 is <code>&lt;1 1&gt;, &lt;2 1&gt;</code> — source 1 (tx_watermark) and source 2 (rx_watermark), both at priority 1.</p>
+<hr />
+<h2 id="part-3-the-interrupt-driven-uart-driver">Part 3 — The Interrupt-Driven UART Driver<a class="headerlink" href="#part-3-the-interrupt-driven-uart-driver" title="Permanent link">&para;</a></h2>
+<h3 id="31-why-interrupt-driven-uart-matters">3.1 Why Interrupt-Driven UART Matters<a class="headerlink" href="#31-why-interrupt-driven-uart-matters" title="Permanent link">&para;</a></h3>
+<p>The upstream <code>uart_opentitan.c</code> was polling-only — it busywaited on the STATUS register. This blocks the CPU and makes the Zephyr shell unusable because the shell requires interrupt-driven TX/RX to work asynchronously.</p>
+<h3 id="32-what-was-added">3.2 What Was Added<a class="headerlink" href="#32-what-was-added" title="Permanent link">&para;</a></h3>
+<p>The driver at <code>drivers/serial/uart_opentitan.c</code> was extended from ~120 lines to ~299 lines. The key additions:</p>
+<p><strong>Data struct</strong> (per-device runtime state):
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">uart_opentitan_data</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">uart_irq_callback_user_data_t</span><span class="w"> </span><span class="n">cb</span><span class="p">;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">cb_data</span><span class="p">;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">};</span>
+</code></pre></div></p>
+<p><strong>New API functions implemented:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">uart_opentitan_fifo_fill</span><span class="p">()</span><span class="w">      </span><span class="err">—</span><span class="w"> </span><span class="n">write</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">TX</span><span class="w"> </span><span class="n">FIFO</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">uart_opentitan_fifo_read</span><span class="p">()</span><span class="w">      </span><span class="err">—</span><span class="w"> </span><span class="n">read</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">RX</span><span class="w"> </span><span class="n">FIFO</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">uart_opentitan_irq_tx_enable</span><span class="p">()</span><span class="w">  </span><span class="err">—</span><span class="w"> </span><span class="n">enable</span><span class="w"> </span><span class="n">TX</span><span class="w"> </span><span class="n">watermark</span><span class="w"> </span><span class="n">interrupt</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">uart_opentitan_irq_tx_disable</span><span class="p">()</span><span class="w"> </span><span class="err">—</span><span class="w"> </span><span class="n">disable</span><span class="w"> </span><span class="n">TX</span><span class="w"> </span><span class="n">watermark</span><span class="w"> </span><span class="n">interrupt</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">uart_opentitan_irq_tx_ready</span><span class="p">()</span><span class="w">   </span><span class="err">—</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">TX</span><span class="w"> </span><span class="n">FIFO</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="n">space</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">uart_opentitan_irq_rx_enable</span><span class="p">()</span><span class="w">  </span><span class="err">—</span><span class="w"> </span><span class="n">enable</span><span class="w"> </span><span class="n">RX</span><span class="w"> </span><span class="n">watermark</span><span class="w"> </span><span class="n">interrupt</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">uart_opentitan_irq_rx_disable</span><span class="p">()</span><span class="w"> </span><span class="err">—</span><span class="w"> </span><span class="n">disable</span><span class="w"> </span><span class="n">RX</span><span class="w"> </span><span class="n">watermark</span><span class="w"> </span><span class="n">interrupt</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">uart_opentitan_irq_rx_ready</span><span class="p">()</span><span class="w">   </span><span class="err">—</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">RX</span><span class="w"> </span><span class="n">FIFO</span><span class="w"> </span><span class="n">has</span><span class="w"> </span><span class="n">data</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">uart_opentitan_irq_is_pending</span><span class="p">()</span><span class="w"> </span><span class="err">—</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">any</span><span class="w"> </span><span class="n">IRQ</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">pending</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">uart_opentitan_irq_update</span><span class="p">()</span><span class="w">     </span><span class="err">—</span><span class="w"> </span><span class="n">clear</span><span class="w"> </span><span class="n">handled</span><span class="w"> </span><span class="n">interrupt</span><span class="w"> </span><span class="n">state</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">uart_opentitan_irq_callback_set</span><span class="p">()</span><span class="w"> </span><span class="err">—</span><span class="w"> </span><span class="k">register</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="n">callback</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="n">uart_opentitan_isr</span><span class="p">()</span><span class="w">            </span><span class="err">—</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">actual</span><span class="w"> </span><span class="n">ISR</span>
+</code></pre></div></p>
+<p><strong>Critical detail about PLIC level-triggered interrupts:</strong></p>
+<p>The OpenTitan UART tx_watermark interrupt is LEVEL-triggered, not edge-triggered. This means if you don't disable the interrupt before returning from the ISR, it fires again immediately in an infinite loop. The ISR must:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">uart_opentitan_isr</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p">{</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">uart_opentitan_data</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dev</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">;</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="cm">/* Disable interrupt BEFORE calling callback to prevent re-entry */</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="n">uart_opentitan_irq_tx_disable</span><span class="p">(</span><span class="n">dev</span><span class="p">);</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">data</span><span class="o">-&gt;</span><span class="n">cb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">        </span><span class="n">data</span><span class="o">-&gt;</span><span class="n">cb</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="o">-&gt;</span><span class="n">cb_data</span><span class="p">);</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="p">}</span>
+</code></pre></div>
+<p><strong>IRQ config macro</strong> — registers the ISR for BOTH PLIC sources (tx_watermark at index 0, rx_watermark at index 1):
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="cp">#define UART_OPENTITAN_IRQ_CONFIG(n)                            \</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="cp">    static void uart_opentitan_irq_config_##n(const struct device *dev) \</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="cp">    {                                                           \</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="cp">        IRQ_CONNECT(DT_INST_IRQ_BY_IDX(n, 0, irq),            \</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="cp">                    DT_INST_IRQ_BY_IDX(n, 0, priority),        \</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="cp">                    uart_opentitan_isr, DEVICE_DT_INST_GET(n), 0); \</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="cp">        irq_enable(DT_INST_IRQ_BY_IDX(n, 0, irq));            \</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="cp">        IRQ_CONNECT(DT_INST_IRQ_BY_IDX(n, 1, irq),            \</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="cp">                    DT_INST_IRQ_BY_IDX(n, 1, priority),        \</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="cp">                    uart_opentitan_isr, DEVICE_DT_INST_GET(n), 0); \</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="cp">        irq_enable(DT_INST_IRQ_BY_IDX(n, 1, irq));            \</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="cp">    }</span>
+</code></pre></div></p>
+<h3 id="33-the-uartdpi-pty-fix">3.3 The uartdpi PTY Fix<a class="headerlink" href="#33-the-uartdpi-pty-fix" title="Permanent link">&para;</a></h3>
+<p>The Verilator testbench uses <code>uartdpi</code> to expose the UART as a PTY device. The original code had a bug where the slave file descriptor was not closed after calling <code>ttyname_r</code>, preventing <code>screen</code> from opening the PTY.</p>
+<p>Fix in <code>vendor/lowrisc_ip/dv/dpi/uartdpi/uartdpi.c</code>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1">// After ttyname_r(), close the slave fd so screen can open it</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">close</span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">device</span><span class="p">);</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1">// Remove the duplicate close() call in uartdpi_close()</span>
+</code></pre></div></p>
+<p>Without this fix, <code>screen /dev/pts/X</code> hangs with "Permission denied" or similar errors.</p>
+<h3 id="34-the-slpbk-sys-loopback-pitfall">3.4 The SLPBK (Sys Loopback) Pitfall<a class="headerlink" href="#34-the-slpbk-sys-loopback-pitfall" title="Permanent link">&para;</a></h3>
+<p>Do NOT enable <code>SLPBK</code> (system loopback) in the UART CTRL register. When enabled, it forces the TX pin HIGH permanently, killing uartdpi reception. The uartdpi model sees a constant HIGH as an idle line and never detects start bits.</p>
+<hr />
+<h2 id="part-4-building-and-running-the-karam-shell">Part 4 — Building and Running the Karam Shell<a class="headerlink" href="#part-4-building-and-running-the-karam-shell" title="Permanent link">&para;</a></h2>
+<h3 id="41-build">4.1 Build<a class="headerlink" href="#41-build" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">cd</span><span class="w"> </span>/home/omen/zephyrproject2/zephyr
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Shell sample</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>west<span class="w"> </span>build<span class="w"> </span>-b<span class="w"> </span>karam<span class="w"> </span>samples/subsys/shell/shell_module<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span>-d<span class="w"> </span>build_karam_shell<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span>--<span class="w"> </span>-DCONF_FILE<span class="o">=</span><span class="s2">&quot;prj.conf boards/karam.conf&quot;</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="c1"># Or hello_world</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>west<span class="w"> </span>build<span class="w"> </span>-b<span class="w"> </span>karam<span class="w"> </span>samples/hello_world<span class="w"> </span>-d<span class="w"> </span>build_karam
+</code></pre></div>
+<h3 id="42-run-on-karam-verilator-sim">4.2 Run on Karam Verilator Sim<a class="headerlink" href="#42-run-on-karam-verilator-sim" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">cd</span><span class="w"> </span>/home/omen/firmware
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>./build/marno_soc_main_0/sim-verilator/Vtop_verilator<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span>-E<span class="w"> </span>/home/omen/zephyrproject2/zephyr/build_karam_shell/zephyr/zephyr.elf<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span>-c<span class="w"> </span><span class="m">50000000</span>
+</code></pre></div>
+<p>The sim prints a PTY path at startup, e.g.:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>UART: Created /dev/pts/3
+</code></pre></div></p>
+<p>Connect to it:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>screen<span class="w"> </span>/dev/pts/3
+</code></pre></div></p>
+<p>You should see the Zephyr shell prompt:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>uart:~$
+</code></pre></div></p>
+<h3 id="43-useful-shell-commands">4.3 Useful Shell Commands<a class="headerlink" href="#43-useful-shell-commands" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># List all devices and their init status</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>uart:~$<span class="w"> </span>device<span class="w"> </span>list
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># Show all threads and stack usage</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>uart:~$<span class="w"> </span>kernel<span class="w"> </span>threads
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="c1"># Read a peripheral register directly (UART STATUS at 0x80000014)</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>uart:~$<span class="w"> </span>devmem<span class="w"> </span>0x80000014
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="c1"># Write to a register</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>uart:~$<span class="w"> </span>devmem<span class="w"> </span>0x80000018<span class="w"> </span><span class="m">32</span><span class="w"> </span>0x41
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="c1"># Show command history</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>uart:~$<span class="w"> </span><span class="nb">history</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="c1"># Kernel uptime</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>uart:~$<span class="w"> </span>kernel<span class="w"> </span>uptime
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>
+<a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="c1"># Reboot</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>uart:~$<span class="w"> </span>kernel<span class="w"> </span>reboot<span class="w"> </span>cold
+</code></pre></div>
+<hr />
+<h2 id="part-5-opentitan-earl-grey-upstream-fixes">Part 5 — OpenTitan Earl Grey Upstream Fixes<a class="headerlink" href="#part-5-opentitan-earl-grey-upstream-fixes" title="Permanent link">&para;</a></h2>
+<h3 id="51-background">5.1 Background<a class="headerlink" href="#51-background" title="Permanent link">&para;</a></h3>
+<p>The <code>opentitan_earlgrey</code> board has been in Zephyr since January 2023 but was never successfully booted on the full OpenTitan Verilator simulation. Three bugs prevented it from working. All three were found during simulation bringup and fixed.</p>
+<h3 id="52-bug-1-missing-pinmux-board-init">5.2 Bug 1 — Missing Pinmux Board Init<a class="headerlink" href="#52-bug-1-missing-pinmux-board-init" title="Permanent link">&para;</a></h3>
+<p><strong>Problem</strong>: The board directory had no <code>CMakeLists.txt</code> and no <code>board.c</code>. Without a board init file, the OpenTitan pinmux is never configured. UART0 TX and RX are muxed signals — they default to unconnected. No UART output is ever produced regardless of what the driver does.</p>
+<p><strong>Fix</strong>: Create <code>boards/lowrisc/opentitan_earlgrey/CMakeLists.txt</code>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nb">zephyr_sources</span><span class="p">(</span><span class="s">opentitan_earlgrey.c</span><span class="p">)</span>
+</code></pre></div></p>
+<p>Create <code>boards/lowrisc/opentitan_earlgrey/opentitan_earlgrey.c</code>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;zephyr/init.h&gt;</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;zephyr/arch/cpu.h&gt;</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="cm">/*</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="cm"> * Pinmux (PINMUX_AON) base: TOP_EARLGREY_PINMUX_AON_BASE_ADDR = 0x40460000</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="cm"> * Offsets from pinmux.hjson:</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="cm"> *   MIO_PERIPH_INSEL_0 = 0xe8</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="cm"> *   MIO_OUTSEL_0       = 0x288</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="cm"> * Pin assignments from top_earlgrey.h + pinmux.c (kInputUart0, kOutputUart0):</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="cm"> *   UART0 RX: periph_in[42] = insel 27 (IOC3)</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="cm"> *   UART0 TX: mio_out[26]   = outsel 45 (Uart0Tx)</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a><span class="cm"> */</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a><span class="cp">#define PINMUX_BASE           0x40460000u</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14" href="#__codelineno-18-14"></a><span class="cp">#define PERIPH_INSEL_0_OFFSET 0x00e8u</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15" href="#__codelineno-18-15"></a><span class="cp">#define MIO_OUTSEL_0_OFFSET   0x0288u</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16" href="#__codelineno-18-16"></a><span class="cp">#define UART0_RX_PERIPH_IDX   42u</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17" href="#__codelineno-18-17"></a><span class="cp">#define UART0_RX_INSEL        27u</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18" href="#__codelineno-18-18"></a><span class="cp">#define UART0_TX_MIO_IDX      26u</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19" href="#__codelineno-18-19"></a><span class="cp">#define UART0_TX_OUTSEL       45u</span>
+<a id="__codelineno-18-20" name="__codelineno-18-20" href="#__codelineno-18-20"></a>
+<a id="__codelineno-18-21" name="__codelineno-18-21" href="#__codelineno-18-21"></a><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">opentitan_pinmux_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a><span class="p">{</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a><span class="w">    </span><span class="n">sys_write32</span><span class="p">(</span><span class="n">UART0_RX_INSEL</span><span class="p">,</span>
+<a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a><span class="w">                </span><span class="n">PINMUX_BASE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PERIPH_INSEL_0_OFFSET</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UART0_RX_PERIPH_IDX</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4u</span><span class="p">);</span>
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a><span class="w">    </span><span class="n">sys_write32</span><span class="p">(</span><span class="n">UART0_TX_OUTSEL</span><span class="p">,</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a><span class="w">                </span><span class="n">PINMUX_BASE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">MIO_OUTSEL_0_OFFSET</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UART0_TX_MIO_IDX</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4u</span><span class="p">);</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-18-28" name="__codelineno-18-28" href="#__codelineno-18-28"></a><span class="p">}</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29" href="#__codelineno-18-29"></a>
+<a id="__codelineno-18-30" name="__codelineno-18-30" href="#__codelineno-18-30"></a><span class="n">SYS_INIT</span><span class="p">(</span><span class="n">opentitan_pinmux_init</span><span class="p">,</span><span class="w"> </span><span class="n">PRE_KERNEL_1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</code></pre></div></p>
+<p><strong>Why PRE_KERNEL_1?</strong> The UART driver initializes during POST_KERNEL. Pinmux must be configured before the driver starts. PRE_KERNEL_1 priority 0 is the earliest possible point in the Zephyr boot sequence after the core is running.</p>
+<p><strong>How the pinmux values were found:</strong>
+- Base address: <code>hw/top_earlgrey/sw/autogen/top_earlgrey.h</code> → <code>TOP_EARLGREY_PINMUX_AON_BASE_ADDR</code>
+- Register offsets: <code>bazel build //hw/top:pinmux_c_regs</code> → <code>bazel-bin/hw/top/pinmux_regs.h</code>
+- Pin indices: <code>hw/top_earlgrey/sw/autogen/top_earlgrey.h</code> enums + <code>sw/device/silicon_creator/lib/drivers/pinmux.c</code></p>
+<h3 id="53-bug-2-wrong-rv_timer_base-address">5.3 Bug 2 — Wrong RV_TIMER_BASE Address<a class="headerlink" href="#53-bug-2-wrong-rv_timer_base-address" title="Permanent link">&para;</a></h3>
+<p><strong>Problem</strong>: <code>soc/lowrisc/opentitan/soc.c</code> uses:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="cp">#define RV_TIMER_BASE (DT_REG_ADDR(DT_NODELABEL(mtimer)))</span>
+</code></pre></div></p>
+<p>The <code>riscv,machine-timer</code> DTS node is:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nl">mtimer</span><span class="p">:</span><span class="w"> </span><span class="nf">timer</span><span class="o">@</span><span class="mi">40100110</span><span class="cm"> </span><span class="p">{</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="kr">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;riscv,machine-timer&quot;</span><span class="p">;</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="kr">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x40100110</span><span class="w"> </span><span class="mh">0x8</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="mh">0x40100118</span><span class="w"> </span><span class="mh">0x8</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div></p>
+<p><code>DT_REG_ADDR</code> returns <code>0x40100110</code> — the <code>mtime</code> register address, as required by the standard timer driver. But <code>soc.c</code> is not the timer driver. It is initializing the rv_timer <strong>peripheral</strong> and needs the peripheral base <code>0x40100000</code>.</p>
+<p>The result:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>RV_TIMER_BASE + 0x004 = 0x40100114  (CTRL)    → write succeeds
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>RV_TIMER_BASE + 0x100 = 0x40100210  (INTR_EN) → store/AMO access fault (mcause=7)
+</code></pre></div></p>
+<p>The fault fires before any UART output appears, making the board look completely dead.</p>
+<p><strong>Introduced by</strong>: commit <code>8dc3f856229c</code> ("hwmv2: Introduce Hardware model version 2 and convert devices"), February 2024.</p>
+<p><strong>How it was found</strong>: Ibex instruction trace (<code>trace_core_00000000.log</code>) showed <code>mcause=7</code> at <code>mepc=0x200019c4</code>. Disassembly of that address pointed to <code>soc_early_init_hook</code>. The offending write was <code>sw a4, 0(a5)</code> where <code>a5 = 0x40100210</code>.</p>
+<p><strong>Fix</strong>:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="cm">/*</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="cm"> * RV_TIMER peripheral base address.</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="cm"> * DT_REG_ADDR(DT_NODELABEL(mtimer)) returns 0x40100110 (the mtime register</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="cm"> * address used by the riscv,machine-timer driver), not the peripheral base</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="cm"> * 0x40100000. Using the DT macro causes a store access fault in</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="cm"> * soc_early_init_hook. Source: TOP_EARLGREY_RV_TIMER_BASE_ADDR in</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="cm"> * top_earlgrey.h.</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="cm"> */</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="cp">#define RV_TIMER_BASE 0x40100000u</span>
+</code></pre></div></p>
+<h3 id="54-bug-3-pwrmgr-cdc-sync-infinite-loop">5.4 Bug 3 — pwrmgr CDC Sync Infinite Loop<a class="headerlink" href="#54-bug-3-pwrmgr-cdc-sync-infinite-loop" title="Permanent link">&para;</a></h3>
+<p><strong>Problem</strong>: <code>soc_early_init_hook</code> polls a power manager register:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">sys_write32</span><span class="p">(</span><span class="mi">1u</span><span class="p">,</span><span class="w"> </span><span class="n">PWRMGR_BASE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PWRMGR_CFG_CDC_SYNC_REG_OFFSET</span><span class="p">);</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">sys_read32</span><span class="p">(</span><span class="n">PWRMGR_BASE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PWRMGR_CFG_CDC_SYNC_REG_OFFSET</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="p">}</span>
+</code></pre></div></p>
+<p>In the OpenTitan Verilator simulation, the pwrmgr CDC sync bit never clears. The loop spins forever, blocking execution before the timer init code is ever reached. On real silicon this works correctly.</p>
+<p><strong>Fix</strong>: Remove the pwrmgr block entirely from <code>soc_early_init_hook</code>.</p>
+<h3 id="55-final-socc-after-all-fixes">5.5 Final soc.c After All Fixes<a class="headerlink" href="#55-final-socc-after-all-fixes" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="cm">/*</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="cm"> * Copyright (c) 2023 Rivos Inc.</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="cm"> * SPDX-License-Identifier: Apache-2.0</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="cm"> */</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;zephyr/arch/cpu.h&gt;</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;zephyr/devicetree.h&gt;</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;zephyr/init.h&gt;</span>
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="cp">#define RV_TIMER_BASE                   0x40100000u</span>
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="cp">#define RV_TIMER_CTRL_REG_OFFSET        0x004</span>
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="cp">#define RV_TIMER_INTR_ENABLE_REG_OFFSET 0x100</span>
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="kt">void</span><span class="w"> </span><span class="nf">soc_early_init_hook</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a><span class="p">{</span>
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a><span class="w">    </span><span class="n">sys_write32</span><span class="p">(</span><span class="mi">1u</span><span class="p">,</span><span class="w"> </span><span class="n">RV_TIMER_BASE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">RV_TIMER_CTRL_REG_OFFSET</span><span class="p">);</span>
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a><span class="w">    </span><span class="n">sys_write32</span><span class="p">(</span><span class="mi">1u</span><span class="p">,</span><span class="w"> </span><span class="n">RV_TIMER_BASE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">RV_TIMER_INTR_ENABLE_REG_OFFSET</span><span class="p">);</span>
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="part-6-the-zephyr-boot-sequence">Part 6 — The Zephyr Boot Sequence<a class="headerlink" href="#part-6-the-zephyr-boot-sequence" title="Permanent link">&para;</a></h2>
+<p>Understanding this sequence is essential for debugging. When something fails silently, knowing where in the sequence to look saves hours.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>1. Ibex reset vector → _start (assembly)
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>2. Stack pointer setup, BSS clear, data section copy
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>3. soc_early_init_hook()          ← soc.c, before any Zephyr init
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>4. PRE_KERNEL_1 SYS_INIT calls    ← board.c pinmux runs here
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>5. PRE_KERNEL_2 SYS_INIT calls    ← low-level drivers
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>6. Interrupt controller init (PLIC)
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>7. POST_KERNEL SYS_INIT calls     ← UART driver, timer driver init here
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>8. APPLICATION SYS_INIT calls
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>9. main() thread starts
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>10. Shell thread starts (if CONFIG_SHELL=y)
+</code></pre></div>
+<p>If you crash in step 3, no UART output ever appears — the driver hasn't started yet.
+If you crash in step 4, same result — UART driver starts in step 7.
+This is why the OpenTitan bugs were so hard to notice: the crash was in step 3 (soc.c) and step 4 (pinmux never ran), so the board looked completely dead with zero output.</p>
+<hr />
+<h2 id="part-7-enabling-shell-features">Part 7 — Enabling Shell Features<a class="headerlink" href="#part-7-enabling-shell-features" title="Permanent link">&para;</a></h2>
+<h3 id="71-kconfig-options-for-common-shell-modules">7.1 Kconfig Options for Common Shell Modules<a class="headerlink" href="#71-kconfig-options-for-common-shell-modules" title="Permanent link">&para;</a></h3>
+<p>Add these to <code>prj.conf</code> or <code>board_defconfig</code> to enable additional shell commands:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1"># Core shell (required)</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>CONFIG_SHELL=y
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>CONFIG_SHELL_BACKEND_SERIAL=y
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>CONFIG_SHELL_BACKEND_SERIAL_API_INTERRUPT_DRIVEN=y
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="c1"># devmem — read/write arbitrary memory addresses</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>CONFIG_DEVMEM_SHELL=y
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="c1"># Kernel commands (threads, stacks, reboot)</span>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a>CONFIG_KERNEL_SHELL=y
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a>
+<a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a><span class="c1"># Device list</span>
+<a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a>CONFIG_DEVICE_SHELL=y
+<a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a>
+<a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a><span class="c1"># GPIO commands (requires GPIO driver)</span>
+<a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a>CONFIG_GPIO_SHELL=y
+<a id="__codelineno-26-17" name="__codelineno-26-17" href="#__codelineno-26-17"></a>
+<a id="__codelineno-26-18" name="__codelineno-26-18" href="#__codelineno-26-18"></a><span class="c1"># I2C scan and register access (requires I2C driver)</span>
+<a id="__codelineno-26-19" name="__codelineno-26-19" href="#__codelineno-26-19"></a>CONFIG_I2C_SHELL=y
+<a id="__codelineno-26-20" name="__codelineno-26-20" href="#__codelineno-26-20"></a>
+<a id="__codelineno-26-21" name="__codelineno-26-21" href="#__codelineno-26-21"></a><span class="c1"># Flash read/write/erase (requires flash driver)</span>
+<a id="__codelineno-26-22" name="__codelineno-26-22" href="#__codelineno-26-22"></a>CONFIG_FLASH_SHELL=y
+<a id="__codelineno-26-23" name="__codelineno-26-23" href="#__codelineno-26-23"></a>
+<a id="__codelineno-26-24" name="__codelineno-26-24" href="#__codelineno-26-24"></a><span class="c1"># Logging control</span>
+<a id="__codelineno-26-25" name="__codelineno-26-25" href="#__codelineno-26-25"></a>CONFIG_LOG=y
+<a id="__codelineno-26-26" name="__codelineno-26-26" href="#__codelineno-26-26"></a>CONFIG_LOG_SHELL=y
+<a id="__codelineno-26-27" name="__codelineno-26-27" href="#__codelineno-26-27"></a>
+<a id="__codelineno-26-28" name="__codelineno-26-28" href="#__codelineno-26-28"></a><span class="c1"># Runtime statistics</span>
+<a id="__codelineno-26-29" name="__codelineno-26-29" href="#__codelineno-26-29"></a>CONFIG_STATS=y
+<a id="__codelineno-26-30" name="__codelineno-26-30" href="#__codelineno-26-30"></a>CONFIG_STATS_SHELL=y
+</code></pre></div>
+<h3 id="72-writing-a-custom-shell-command">7.2 Writing a Custom Shell Command<a class="headerlink" href="#72-writing-a-custom-shell-command" title="Permanent link">&para;</a></h3>
+<p>Register your own commands with <code>SHELL_CMD_REGISTER</code>. Useful for testing hardware drivers interactively:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;zephyr/shell/shell.h&gt;</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">cmd_hmac_hash</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">shell</span><span class="w"> </span><span class="o">*</span><span class="n">sh</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">**</span><span class="n">argv</span><span class="p">)</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="p">{</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">        </span><span class="n">shell_error</span><span class="p">(</span><span class="n">sh</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Usage: hmac hash &lt;string&gt;&quot;</span><span class="p">);</span>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">EINVAL</span><span class="p">;</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="w">    </span><span class="cm">/* Call your HMAC driver here */</span>
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="w">    </span><span class="n">shell_print</span><span class="p">(</span><span class="n">sh</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hash: &lt;result&gt;&quot;</span><span class="p">);</span>
+<a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="p">}</span>
+<a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a>
+<a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a><span class="n">SHELL_STATIC_SUBCMD_SET_CREATE</span><span class="p">(</span><span class="n">hmac_cmds</span><span class="p">,</span>
+<a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="w">    </span><span class="n">SHELL_CMD</span><span class="p">(</span><span class="n">hash</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Compute HMAC-SHA256&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cmd_hmac_hash</span><span class="p">),</span>
+<a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a><span class="w">    </span><span class="n">SHELL_SUBCMD_SET_END</span>
+<a id="__codelineno-27-17" name="__codelineno-27-17" href="#__codelineno-27-17"></a><span class="p">);</span>
+<a id="__codelineno-27-18" name="__codelineno-27-18" href="#__codelineno-27-18"></a>
+<a id="__codelineno-27-19" name="__codelineno-27-19" href="#__codelineno-27-19"></a><span class="n">SHELL_CMD_REGISTER</span><span class="p">(</span><span class="n">hmac</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hmac_cmds</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;HMAC commands&quot;</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+</code></pre></div>
+<p>After adding this and rebuilding, <code>uart:~$ hmac hash hello</code> calls your function directly.</p>
+<hr />
+<h2 id="part-8-debugging-techniques">Part 8 — Debugging Techniques<a class="headerlink" href="#part-8-debugging-techniques" title="Permanent link">&para;</a></h2>
+<h3 id="81-using-the-ibex-instruction-trace">8.1 Using the Ibex Instruction Trace<a class="headerlink" href="#81-using-the-ibex-instruction-trace" title="Permanent link">&para;</a></h3>
+<p>The Verilator sim generates <code>trace_core_00000000.log</code> — a complete record of every instruction executed. Format:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>&lt;cycle&gt;  &lt;retired&gt;  &lt;pc&gt;  &lt;instruction_hex&gt;  &lt;disasm&gt;  &lt;register_effects&gt;
+</code></pre></div>
+<p><strong>Find where a crash occurred:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c1"># Find first occurrence of the halt address</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;2000231c&quot;</span><span class="w"> </span>trace_core_00000000.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="c1"># Read instructions just before the halt</span>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="nv">LINE</span><span class="o">=</span>&lt;line_number&gt;
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;</span><span class="k">$((</span><span class="nv">LINE</span><span class="o">-</span><span class="m">30</span><span class="k">))</span><span class="s2">,</span><span class="si">${</span><span class="nv">LINE</span><span class="si">}</span><span class="s2">p&quot;</span><span class="w"> </span>trace_core_00000000.log
+</code></pre></div></p>
+<p><strong>Find mcause at an exception:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>grep<span class="w"> </span><span class="s2">&quot;mcause&quot;</span><span class="w"> </span>trace_core_00000000.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5
+</code></pre></div></p>
+<p>Common mcause values:
+| Value | Meaning |
+|---|---|
+| 2 | Illegal instruction |
+| 4 | Load address misaligned |
+| 5 | Load access fault |
+| 6 | Store/AMO address misaligned |
+| 7 | Store/AMO access fault ← most common in OpenTitan |
+| 11 | Environment call (ecall) |</p>
+<p><strong>Decode a fault address:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>riscv32-unknown-elf-objdump<span class="w"> </span>-d<span class="w"> </span>zephyr.elf<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-A5<span class="w"> </span><span class="s2">&quot;&lt;address&gt;&quot;</span>
+</code></pre></div></p>
+<h3 id="82-using-devmem-for-live-register-inspection">8.2 Using devmem for Live Register Inspection<a class="headerlink" href="#82-using-devmem-for-live-register-inspection" title="Permanent link">&para;</a></h3>
+<p>With the shell running on the karam SoC, inspect any register live:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1"># Read UART0 STATUS register</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>uart:~$<span class="w"> </span>devmem<span class="w"> </span>0x80000014
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="c1"># Read PLIC pending register</span>
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>uart:~$<span class="w"> </span>devmem<span class="w"> </span>0x48001000
+<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a>
+<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="c1"># Read rv_timer mtime low word</span>
+<a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a>uart:~$<span class="w"> </span>devmem<span class="w"> </span>0x40500110
+<a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a>
+<a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="c1"># Write to UART WDATA (send byte &#39;A&#39; = 0x41)</span>
+<a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a>uart:~$<span class="w"> </span>devmem<span class="w"> </span>0x80000018<span class="w"> </span><span class="m">32</span><span class="w"> </span>0x41
+</code></pre></div>
+<p>This replaces the entire compile-flash-debug cycle for register-level debugging.</p>
+<h3 id="83-using-kernel-threads-to-debug-hangs">8.3 Using kernel threads to Debug Hangs<a class="headerlink" href="#83-using-kernel-threads-to-debug-hangs" title="Permanent link">&para;</a></h3>
+<p>If the system is running but something is stuck:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>uart:~$<span class="w"> </span>kernel<span class="w"> </span>threads
+</code></pre></div>
+<p>Output shows each thread: name, state (running/pending/suspended), stack usage. A thread stuck in <code>pending</code> on a semaphore or waiting for an IRQ that never fires is immediately visible.</p>
+<hr />
+<h2 id="part-9-upstream-pr-submission">Part 9 — Upstream PR Submission<a class="headerlink" href="#part-9-upstream-pr-submission" title="Permanent link">&para;</a></h2>
+<h3 id="91-the-three-fixes-as-a-pr">9.1 The Three Fixes as a PR<a class="headerlink" href="#91-the-three-fixes-as-a-pr" title="Permanent link">&para;</a></h3>
+<p>The OpenTitan Earl Grey fixes were committed and submitted to <code>zephyrproject-rtos/zephyr</code>:</p>
+<ul>
+<li><strong>Branch</strong>: <code>fix/opentitan-earlgrey-boot</code></li>
+<li><strong>Fork</strong>: <code>https://github.com/deyaa1251/zephyr</code></li>
+<li><strong>Commits</strong>:</li>
+<li><code>boards: lowrisc: opentitan_earlgrey: add pinmux board init</code></li>
+<li><code>soc: lowrisc: opentitan: fix RV_TIMER_BASE address</code></li>
+</ul>
+<h3 id="92-contribution-checklist">9.2 Contribution Checklist<a class="headerlink" href="#92-contribution-checklist" title="Permanent link">&para;</a></h3>
+<p>Before opening any Zephyr PR:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="c1"># 1. Run checkpatch on your commits</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>./scripts/checkpatch.pl<span class="w"> </span>--git<span class="w"> </span>HEAD~N..HEAD
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="c1"># 2. Rebase to current upstream main</span>
+<a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a>git<span class="w"> </span>fetch<span class="w"> </span>origin
+<a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a>git<span class="w"> </span>rebase<span class="w"> </span>origin/main
+<a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a>
+<a id="__codelineno-34-8" name="__codelineno-34-8" href="#__codelineno-34-8"></a><span class="c1"># 3. Verify build still passes</span>
+<a id="__codelineno-34-9" name="__codelineno-34-9" href="#__codelineno-34-9"></a>west<span class="w"> </span>build<span class="w"> </span>-b<span class="w"> </span>opentitan_earlgrey<span class="w"> </span>samples/hello_world<span class="w"> </span>-d<span class="w"> </span>build_test
+<a id="__codelineno-34-10" name="__codelineno-34-10" href="#__codelineno-34-10"></a>rm<span class="w"> </span>-rf<span class="w"> </span>build_test
+<a id="__codelineno-34-11" name="__codelineno-34-11" href="#__codelineno-34-11"></a>
+<a id="__codelineno-34-12" name="__codelineno-34-12" href="#__codelineno-34-12"></a><span class="c1"># 4. Push to your fork</span>
+<a id="__codelineno-34-13" name="__codelineno-34-13" href="#__codelineno-34-13"></a>git<span class="w"> </span>push<span class="w"> </span>myfork<span class="w"> </span>HEAD:your-branch-name
+<a id="__codelineno-34-14" name="__codelineno-34-14" href="#__codelineno-34-14"></a>
+<a id="__codelineno-34-15" name="__codelineno-34-15" href="#__codelineno-34-15"></a><span class="c1"># 5. Open PR on GitHub:</span>
+<a id="__codelineno-34-16" name="__codelineno-34-16" href="#__codelineno-34-16"></a><span class="c1">#    base: zephyrproject-rtos/zephyr main</span>
+<a id="__codelineno-34-17" name="__codelineno-34-17" href="#__codelineno-34-17"></a><span class="c1">#    head: your-fork/your-branch</span>
+</code></pre></div>
+<p><strong>Commit message format</strong> (Zephyr requirement):
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>area: subsystem: short description under 72 chars
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>Detailed explanation of what was wrong, why it was wrong,
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>and how the fix addresses it. Reference any related commits
+<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>using format: commit &lt;12+chars&gt; (&quot;title line&quot;).
+<a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a>
+<a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a>Signed-off-by: Your Name &lt;your@email.com&gt;
+</code></pre></div></p>
+<p><strong>Git commit reference format</strong> (enforced by checkpatch):
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a># Wrong:
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>commit 8dc3f856229 (hwmv2: Port ...)
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a># Correct:
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a>commit 8dc3f856229c (&quot;hwmv2: Introduce Hardware model version 2 and convert devices&quot;)
+</code></pre></div></p>
+<hr />
+<h2 id="part-10-quick-reference">Part 10 — Quick Reference<a class="headerlink" href="#part-10-quick-reference" title="Permanent link">&para;</a></h2>
+<h3 id="build-commands">Build Commands<a class="headerlink" href="#build-commands" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="c1"># Karam hello_world</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>west<span class="w"> </span>build<span class="w"> </span>-b<span class="w"> </span>karam<span class="w"> </span>samples/hello_world<span class="w"> </span>-d<span class="w"> </span>build_karam
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>
+<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="c1"># Karam shell</span>
+<a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a>west<span class="w"> </span>build<span class="w"> </span>-b<span class="w"> </span>karam<span class="w"> </span>samples/subsys/shell/shell_module<span class="w"> </span>-d<span class="w"> </span>build_karam_shell
+<a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a>
+<a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a><span class="c1"># OpenTitan Earl Grey hello_world</span>
+<a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a>west<span class="w"> </span>build<span class="w"> </span>-b<span class="w"> </span>opentitan_earlgrey<span class="w"> </span>samples/hello_world<span class="w"> </span>-d<span class="w"> </span>build_ot_hello
+</code></pre></div>
+<h3 id="run-commands">Run Commands<a class="headerlink" href="#run-commands" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="c1"># Karam sim</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="nb">cd</span><span class="w"> </span>/home/omen/firmware
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>./build/marno_soc_main_0/sim-verilator/Vtop_verilator<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="w">  </span>-E<span class="w"> </span>&lt;elf&gt;<span class="w"> </span>-c<span class="w"> </span><span class="m">50000000</span>
+<a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>
+<a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a><span class="c1"># OpenTitan sim</span>
+<a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a><span class="nb">cd</span><span class="w"> </span>/home/omen/opentitan
+<a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>/tools/verilator/4.210/bin:<span class="nv">$PATH</span>
+<a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a><span class="nv">SIM</span><span class="o">=</span>./bazel-bin/hw/build.verilator_real/lowrisc_dv_top_earlgrey_chip_verilator_sim_0.1/sim-verilator/Vchip_sim_tb
+<a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a><span class="nv">ROM</span><span class="o">=</span>bazel-bin/sw/device/lib/testing/test_rom/test_rom_sim_verilator.39.scr.vmem
+<a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a><span class="nv">OTP</span><span class="o">=</span>bazel-bin/hw/top_earlgrey/data/otp/img_rma.24.vmem
+<a id="__codelineno-38-12" name="__codelineno-38-12" href="#__codelineno-38-12"></a><span class="nv">$SIM</span><span class="w"> </span>--meminit<span class="o">=</span>rom0,<span class="nv">$ROM</span><span class="w"> </span>--meminit<span class="o">=</span>otp,<span class="nv">$OTP</span><span class="w"> </span>--meminit<span class="o">=</span>flash0,&lt;elf&gt;
+</code></pre></div>
+<h3 id="zephyr-sdk-version-requirements">Zephyr SDK Version Requirements<a class="headerlink" href="#zephyr-sdk-version-requirements" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Zephyr Version</th>
+<th>Required SDK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.3.x</td>
+<td>0.16.8</td>
+</tr>
+<tr>
+<td>4.4.x+</td>
+<td>1.0.1+</td>
+</tr>
+</tbody>
+</table>
+<p>SDK download: https://github.com/zephyrproject-rtos/sdk-ng/releases</p>
+<p>Install:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>tar<span class="w"> </span>xf<span class="w"> </span>zephyr-sdk-1.0.1_linux-x86_64_gnu.tar.xz<span class="w"> </span>-C<span class="w"> </span>~
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>~/zephyr-sdk-1.0.1/setup.sh
+</code></pre></div></p>
+<h3 id="elf-locations">ELF Locations<a class="headerlink" href="#elf-locations" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>ELF Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Karam hello_world</td>
+<td><code>build_karam/zephyr/zephyr.elf</code></td>
+</tr>
+<tr>
+<td>Karam shell</td>
+<td><code>build_karam_shell/zephyr/zephyr.elf</code></td>
+</tr>
+<tr>
+<td>OpenTitan hello_world</td>
+<td><code>build_ot_hello/zephyr/zephyr.elf</code></td>
+</tr>
+<tr>
+<td>OpenTitan shell</td>
+<td><code>build_ot_shell/zephyr/zephyr.elf</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
